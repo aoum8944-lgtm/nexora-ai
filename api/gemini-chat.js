@@ -15,7 +15,7 @@
 // below enforces that, and every consequential action still needs the
 // owner's explicit approval in the NEXORA dashboard.
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 const AGENT_PROMPTS = {
