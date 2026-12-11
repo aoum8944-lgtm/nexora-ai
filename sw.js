@@ -1,17 +1,17 @@
 /* NEXORA AI — Service Worker
    Offline app shell: precaches the page, manifest and icons on install,
    serves navigations network-first with a cached fallback, and caches
-   fonts / static assets at runtime. API calls are never cached. */
+   static assets at runtime. API calls are never cached. */
 "use strict";
 
-var CACHE = "nexora-pwa-v1";
-/* Paths resolve against this worker's own location, so the same file works
-   from assets/ (this hosted page) or copied to a site root. */
-var ASSET = "./";
-var PAGE = "./index.html";
+var CACHE = "nexora-pwa-v3";
+/* This worker lives at the site root: the page is "index.html", the manifest
+   is "manifest.webmanifest", and the icons stay under "assets/". */
+var ASSET = "assets/";
+var PAGE = "index.html";
 var SHELL = [
   PAGE,
-  ASSET + "manifest.webmanifest",
+  "manifest.webmanifest",
   ASSET + "icon-192.png",
   ASSET + "icon-512.png",
   ASSET + "icon-maskable-512.png",
@@ -42,7 +42,7 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
   var req = event.request;
-  if (req.method !== "GET") return; // never intercept posts (e.g. the Gemini endpoint)
+  if (req.method !== "GET") return; // never intercept posts
 
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
@@ -64,13 +64,11 @@ self.addEventListener("fetch", function (event) {
   }
 
   // Cross-origin API traffic: leave it to the network, uncached.
-  if (url.origin !== self.location.origin &&
-      url.hostname !== "fonts.googleapis.com" &&
-      url.hostname !== "fonts.gstatic.com") {
+  if (url.origin !== self.location.origin) {
     return;
   }
 
-  // Static assets & fonts: stale-while-revalidate.
+  // Static assets: stale-while-revalidate.
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var network = fetch(req).then(function (res) {
