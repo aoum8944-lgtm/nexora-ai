@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap: add the Sitemap line after the domain decision (see SETUP.md §9).
-# Example once a domain is chosen: Sitemap: https://example.com/sitemap.xml
+Sitemap: https://nexora-ai-nine-flame.vercel.app/sitemap.xml

@@ -4,13 +4,15 @@
    static assets at runtime. API calls are never cached. */
 "use strict";
 
-var CACHE = "nexora-pwa-v3";
+var CACHE = "nexora-pwa-v4";
 /* This worker lives at the site root: the page is "index.html", the manifest
    is "manifest.webmanifest", and the icons stay under "assets/". */
 var ASSET = "assets/";
 var PAGE = "index.html";
+var OFFLINE = "offline.html";
 var SHELL = [
   PAGE,
+  OFFLINE,
   "manifest.webmanifest",
   ASSET + "icon-192.png",
   ASSET + "icon-512.png",
@@ -47,24 +49,35 @@ self.addEventListener("fetch", function (event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
 
-  // Page navigations: network first, fall back to the cached app shell offline.
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put(PAGE, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(PAGE, { ignoreSearch: true }).then(function (hit) {
-          return hit || caches.match(req, { ignoreSearch: true });
-        });
-      })
-    );
+  // API traffic is never cached: same-origin /api/ endpoints and all
+  // cross-origin requests (Supabase, Gemini) go straight to the network.
+  if (url.origin !== self.location.origin || url.pathname.indexOf("/api/") === 0) {
     return;
   }
 
-  // Cross-origin API traffic: leave it to the network, uncached.
-  if (url.origin !== self.location.origin) {
+  // Page navigations: network first; offline, serve the cached page if
+  // we have it, then the cached app shell, then the offline notice.
+  // Only the root/index response may refresh the cached shell, so a
+  // static page (e.g. services.html) never overwrites it.
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          var isShell = url.pathname === "/" || url.pathname === "/" + PAGE;
+          caches.open(CACHE).then(function (cache) {
+            cache.put(isShell ? PAGE : req, copy);
+          });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match(PAGE, { ignoreSearch: true });
+        }).then(function (hit) {
+          return hit || caches.match(OFFLINE, { ignoreSearch: true });
+        });
+      })
+    );
     return;
   }
 

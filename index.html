@@ -7,14 +7,22 @@
 <meta name="description" content="NEXORA AI — شركة ذكاء اصطناعي عالمية: تسويق، مواقع، أتمتة، استوديو إنتاج إعلامي، فيديوهات قصيرة، ومحرك ذكاء اصطناعي محلي يعمل دون إنترنت، إضافة إلى تدقيق المواقع والظهور في إجابات الذكاء الاصطناعي والرعاية المستمرة." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://nexora-ai-nine-flame.vercel.app/" />
-<!-- og:url and og:image point at the current Vercel deployment (verified HTTP 200); update both when a custom domain is chosen. No canonical tag yet — the domain is undecided (see SETUP.md). -->
+<!-- Canonical/og:url/og:image point at the current Vercel deployment; update all of them when a custom domain is chosen. The three languages share this one URL (language is switched in-page), so every hreflang alternate points here too. -->
+<link rel="canonical" href="https://nexora-ai-nine-flame.vercel.app/" />
+<link rel="alternate" hreflang="ar" href="https://nexora-ai-nine-flame.vercel.app/" />
+<link rel="alternate" hreflang="fr" href="https://nexora-ai-nine-flame.vercel.app/" />
+<link rel="alternate" hreflang="en" href="https://nexora-ai-nine-flame.vercel.app/" />
+<link rel="alternate" hreflang="x-default" href="https://nexora-ai-nine-flame.vercel.app/" />
+<meta property="og:locale" content="ar_DZ" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="en_US" />
 <meta property="og:title" content="NEXORA AI — Global AI Automation Company" />
 <meta property="og:description" content="NEXORA AI — شركة ذكاء اصطناعي عالمية: تسويق، مواقع، أتمتة، استوديو إنتاج إعلامي، فيديوهات قصيرة، ومحرك ذكاء اصطناعي محلي يعمل دون إنترنت، إضافة إلى تدقيق المواقع والظهور في إجابات الذكاء الاصطناعي والرعاية المستمرة." />
-<meta property="og:image" content="https://nexora-ai-nine-flame.vercel.app/icon-512.png" />
+<meta property="og:image" content="https://nexora-ai-nine-flame.vercel.app/assets/icon-512.png" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="NEXORA AI — Global AI Automation Company" />
 <meta name="twitter:description" content="NEXORA AI — شركة ذكاء اصطناعي عالمية: تسويق، مواقع، أتمتة، استوديو إنتاج إعلامي، فيديوهات قصيرة، ومحرك ذكاء اصطناعي محلي يعمل دون إنترنت، إضافة إلى تدقيق المواقع والظهور في إجابات الذكاء الاصطناعي والرعاية المستمرة." />
-<meta name="twitter:image" content="https://nexora-ai-nine-flame.vercel.app/icon-512.png" />
+<meta name="twitter:image" content="https://nexora-ai-nine-flame.vercel.app/assets/icon-512.png" />
 <meta name="theme-color" content="#071a3d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -45,13 +53,15 @@
     --shadow-lg:0 22px 48px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.45); }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+/* overflow-x:clip (hidden fallback) stops sideways scrolling without creating
+   a scroll container, so the sticky header keeps working. */
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,"Noto Sans Arabic",Arial,sans-serif;
   background:
     radial-gradient(900px 480px at 85% -120px,rgba(56,189,248,.14),transparent 60%),
     radial-gradient(700px 420px at 0% 320px,rgba(37,99,235,.08),transparent 60%),
     var(--bg);
-  color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+  color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 ::selection{background:rgba(10,167,194,.28)}
 button,[role="button"],select,summary,input:not([type=checkbox]),textarea{font:inherit}
 button,select,input,textarea{min-height:2.4rem}
@@ -62,7 +72,7 @@ h2{font-size:clamp(1.45rem,3vw,2.05rem);margin:.2em 0 .5em;font-weight:800;line-
 h3{font-size:1.12rem;margin:.2em 0 .35em;font-weight:700}
 p{margin:.4em 0}
 .small{font-size:.86rem;color:var(--mut)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.wrap{width:100%;max-width:min(1200px,100%);margin:0 auto;padding:0 20px}
 /* ---------- Header ---------- */
 header.top{position:sticky;top:0;z-index:50;color:#fff;
   background:linear-gradient(100deg,#050f26 0%,#081c42 55%,#0b3268 100%);
@@ -72,7 +82,8 @@ header.top{position:sticky;top:0;z-index:50;color:#fff;
 .logo .mark{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:1.2rem;color:#fff;
   border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(10,150,210,.5),inset 0 1px 0 rgba(255,255,255,.35)}
 .logo small{display:block;font-weight:500;font-size:.6rem;letter-spacing:2.2px;color:#9fd8ef}
-nav.main{display:flex;gap:3px;flex-wrap:wrap;margin-inline-start:auto}
+/* padding:0 — nav.main must not inherit the app-layout .main padding. */
+nav.main{display:flex;gap:3px;flex-wrap:wrap;margin-inline-start:auto;padding:0}
 nav.main button,nav.main a{background:transparent;border:0;color:#cfdff2;padding:8px 12px;border-radius:999px;cursor:pointer;text-decoration:none;min-height:2.4rem;font-weight:500;transition:background .2s,color .2s}
 nav.main button:hover,nav.main a:hover{background:rgba(255,255,255,.13);color:#fff}
 nav.main button.on,nav.main a.on{background:var(--grad);color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(10,150,210,.45)}
@@ -102,11 +113,15 @@ nav.main button.on,nav.main a.on{background:var(--grad);color:#fff;font-weight:7
   background-image:linear-gradient(rgba(140,200,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,200,255,.06) 1px,transparent 1px);
   background-size:52px 52px;
   -webkit-mask-image:radial-gradient(75% 90% at 50% 0%,#000 30%,transparent 100%);mask-image:radial-gradient(75% 90% at 50% 0%,#000 30%,transparent 100%)}
-.hero .wrap{position:relative;z-index:1}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
-.hero h1{background:linear-gradient(180deg,#fff 30%,#bfe3ff);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:640px}
-.hero p.lead{font-size:1.14rem;line-height:1.85;color:#c9ddf5;max-width:600px}
+.hero .wrap{position:relative;z-index:1;max-width:min(1200px,100%)}
+/* minmax(0,…) + min-width:0 let the columns shrink below their min-content
+   (the service panel's two mini columns) instead of forcing a ~351px column
+   that clips at a 360px viewport. */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;max-width:100%}
+.hero-grid>*{min-width:0}
+@media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{background:linear-gradient(180deg,#fff 30%,#bfe3ff);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:min(640px,100%)}
+.hero p.lead{font-size:1.14rem;line-height:1.85;color:#c9ddf5;max-width:min(600px,100%)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none;backdrop-filter:blur(6px)}
 .hero .btn.ghost:hover{border-color:var(--sky);color:#fff;background:rgba(255,255,255,.14)}
@@ -146,12 +161,12 @@ section .wrap>h2::after{content:"";position:absolute;bottom:0;inset-inline-start
   box-shadow:0 10px 20px rgba(8,132,198,.35),inset 0 1px 0 rgba(255,255,255,.3)}
 .svc-ic svg{width:28px;height:28px}
 .svc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hp-mini{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 12px;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.hp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hp-mini{display:flex;gap:10px;align-items:center;min-width:0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 12px;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
 .hp-mini:hover{background:rgba(255,255,255,.11);transform:translateY(-2px);border-color:rgba(56,189,248,.5)}
 .hp-mini .hp-ic{width:36px;height:36px;border-radius:10px}
 .hp-mini .hp-ic svg{width:19px;height:19px}
-.hp-mini strong{font-size:.86rem;color:#fff;line-height:1.35}
+.hp-mini strong{font-size:.86rem;color:#fff;line-height:1.35;min-width:0;overflow-wrap:anywhere}
 .pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:24px}
 @media(max-width:1000px){.pipeline{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.pipeline{grid-template-columns:repeat(2,1fr)}}
@@ -260,6 +275,35 @@ html.standalone body{padding-bottom:env(safe-area-inset-bottom)}
 .update-bar-in span{flex:1 1 220px;font-size:.93rem}
 .consent{display:flex;gap:9px;align-items:flex-start;margin-top:16px;font-size:.92rem;cursor:pointer}
 .consent input{margin-top:5px;min-height:1.1rem;accent-color:var(--cyan-d)}
+/* Honeypot: clipped to 1px in place, never shown to humans; bots that fill
+   it are dropped. (Not left:-9999px — that expanded the RTL scrollable area
+   to ~10359px at a 360px viewport.) */
+.hp-field{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0}
+/* ---------- Small screens: compact header + hero fit ---------- */
+@media(max-width:640px){
+  /* Logo + language pill share row 1; nav takes its own full-width rows
+     below with smaller type. Tap targets stay ≥40px tall. */
+  .topbar{gap:8px 10px;padding:8px 14px}
+  .logo{gap:8px;font-size:1.02rem}
+  .logo .mark{width:34px;height:34px;border-radius:10px;font-size:1.05rem}
+  .logo small{display:none} /* tagline hidden so logo + language pill share row 1 */
+  nav.main{order:3;flex:1 1 100%;margin-inline-start:0;gap:2px}
+  nav.main button,nav.main a{padding:6px 8px;font-size:.86rem;line-height:1.35;min-height:40px}
+  .langs{margin-inline-start:auto;padding:2px;gap:2px}
+  .langs button{padding:4px 10px;font-size:.82rem;line-height:1.35;min-height:40px}
+  .pwa-head-btn{min-height:40px}
+}
+@media(max-width:480px){
+  .wrap{padding-inline:16px}
+  .hero{padding:44px 0 40px}
+  .hero-grid{gap:28px}
+  .hero-panel{padding:16px}
+  .hp-mini{padding:9px;gap:8px}
+  .hp-mini .hp-ic{width:32px;height:32px;border-radius:9px}
+  .hp-mini .hp-ic svg{width:17px;height:17px}
+  .hero ul.tick li{max-width:100%}
+  .hero .cta .btn{flex:1 1 140px}
+}
 /* ---------- Motion ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero .wrap>*{animation:rise .6s ease both}
@@ -315,12 +359,12 @@ ar:{dir:"rtl",site_title:"NEXORA AI — شركة أتمتة بالذكاء ال�
 nav:{home:"الرئيسية",about:"من نحن",services:"الخدمات",pricing:"الأسعار",portfolio:"أعمالنا",contact:"اتصل بنا",faq:"الأسئلة الشائعة",arch:"البنية التقنية",start:"ابدأ هنا",login:"تسجيل الدخول",register:"إنشاء حساب",logout:"تسجيل الخروج",portal:"بوابة العميل",owner:"لوحة المالك",admin:"الإدارة",agents:"مركز الوكلاء"},
 hero_t:"أتمتة ذكية تنمّي أعمالك عالمياً",hero_s:"NEXORA AI شركة ذكاء اصطناعي مقرّها الجزائر، تخدم أوروبا والخليج والعالم: تسويق ومواقع وأتمتة، استوديو إعلامي ينتج المحتوى من البحث إلى المونتاج، فيديوهات قصيرة، ومحرك ذكاء اصطناعي يعمل على الهاتف دون إنترنت — بقرار بشري نهائي في كل خطوة حساسة.",
 cta_start:"اطلب مشروعك",cta_services:"استكشف الخدمات",
-hero_pts:["وكلاء ذكاء اصطناعي يعملون تحت إشراف بشري","بوابة جودة من 100 نقطة قبل أي نشر","موافقة صريحة قبل أي عملية مالية أو قانونية","ثلاث لغات: العربية، الفرنسية، الإنجليزية"],
+hero_pts:["وكلاء ذكاء اصطناعي يعملون تحت إشراف بشري","مراجعة المحتوى وفق قائمة جودة من 100 نقطة قبل النشر","موافقة صريحة قبل أي عملية مالية أو قانونية","ثلاث لغات: العربية، الفرنسية، الإنجليزية"],
 svc_t:"خدماتنا",svc_s:"إحدى عشرة وحدة متخصصة، هدف واحد: نموّ عملك — من التسويق والأتمتة إلى الإنتاج الإعلامي والذكاء الاصطناعي المحلي، مروراً بالتدقيق والظهور في إجابات الذكاء الاصطناعي والرعاية المستمرة.",
 mkt:"NEXORA Marketing",mkt_d:"محتوى وسائل التواصل بمساعدة الذكاء الاصطناعي، تصاميم إعلانية، تخطيط حملات، وكتابة متعددة اللغات.",
 web:"NEXORA Web",web_d:"مواقع أعمال، صفحات هبوط، وتطوير تطبيقات ويب سريعة وآمنة.",
 auto:"NEXORA Automation",auto_d:"مساعدو دعم عملاء بالذكاء الاصطناعي، أتمتة سير العمل، إدارة العملاء المحتملين، وأتمتة العمليات.",
-media:"NEXORA Media Studio",media_d:"استوديو إنتاج إعلامي بالذكاء الاصطناعي: بحث من مصادر موثوقة، تحقق من الحقائق، كتابة سكريبتات، تعليق صوتي، إنتاج فيديو ومونتاج — وبوابة جودة من 100 نقطة قبل التسليم.",media_f:["بحث من مصادر موثوقة ورسمية","تحقق من الحقائق قبل النشر","سكريبت وتعليق صوتي بثلاث لغات","بوابة جودة 100 نقطة وموافقة بشرية"],
+media:"NEXORA Media Studio",media_d:"استوديو إنتاج إعلامي بالذكاء الاصطناعي: بحث من مصادر موثوقة، تحقق من الحقائق، كتابة سكريبتات، تعليق صوتي، إنتاج فيديو ومونتاج — ومراجعة وفق قائمة جودة من 100 نقطة قبل التسليم.",media_f:["بحث من مصادر موثوقة ورسمية","تحقق من الحقائق قبل النشر","سكريبت وتعليق صوتي بثلاث لغات","مراجعة بقائمة جودة 100 نقطة وموافقة بشرية"],
 video:"NEXORA Short-Form Video",video_d:"فيديوهات قصيرة عمودية لتيك توك وفيسبوك ويوتيوب: فكرة وخطّاف قوي، سكريبت، تعليق صوتي، ومونتاج احترافي بجودة 1080p.",video_f:["عمودي 9:16 لتيك توك وفيسبوك ويوتيوب","سكريبت بخطّاف يجذب من أول ثانية","تعليق صوتي ونصوص على الشاشة","مونتاج نهائي بجودة 1080p"],
 localai:"NEXORA Local AI Engine",localai_d:"محرك ذكاء اصطناعي يعمل بالكامل على هاتف أندرويد دون إنترنت بعد تنزيل النموذج: محادثة بالعربية والفرنسية والإنجليزية، وبياناتك تبقى على جهازك.",localai_f:["يعمل دون إنترنت بعد تنزيل النموذج","عربي / فرنسي / إنجليزي","البيانات تبقى على الهاتف","مصمم لهواتف أندرويد"],
 audit:"NEXORA AI Audit",audit_d:"تدقيق شامل لموقع مبني بالذكاء الاصطناعي: فحص الادعاءات والأرقام والشهادات، الهدف والشاشة الأولى، إمكانية الوصول والجوال، أخطاء التخطيط، أساسيات SEO، والملكية — مع تقرير مكتوب بلقطات وقائمة إصلاحات.",audit_f:["فحص كل رقم وتقييم وشهادة وادعاء","مراجعة الهدف والشاشة الأولى على الجوال","فحص إمكانية الوصول وأخطاء التخطيط","تقرير مكتوب بلقطات وقائمة إصلاحات"],
@@ -331,7 +375,7 @@ care:"NEXORA Ongoing Care",care_d:"رعاية مستمرة لموقعك: تحد�
 custom_quote:"عرض سعر مخصص",
 new_badge:"جديد",
 quality_t:"منهجية الاستوديو: من الفكرة إلى النشر",quality_s:"كل محتوى يمرّ بسلسلة إنتاج صارمة من NEXORA Media Studio — ولا يُنشر شيء دون موافقة بشرية.",
-quality_steps:[["البحث","جمع المعلومات من مصادر موثوقة ورسمية."],["التحقق","فحص الحقائق والأرقام قبل أي كتابة."],["السكريبت","نص محكم بخطّاف قوي وبنية واضحة."],["الصوت والفيديو","تعليق صوتي ومشاهد مولّدة بعناية."],["المونتاج","إيقاع، نصوص على الشاشة، وجودة 1080p."],["بوابة الجودة","تقييم من 100 نقطة وموافقة بشرية نهائية قبل النشر."]],
+quality_steps:[["البحث","جمع المعلومات من مصادر موثوقة ورسمية."],["التحقق","فحص الحقائق والأرقام قبل أي كتابة."],["السكريبت","نص محكم بخطّاف قوي وبنية واضحة."],["الصوت والفيديو","تعليق صوتي ومشاهد مولّدة بعناية."],["المونتاج","إيقاع، نصوص على الشاشة، وجودة 1080p."],["مراجعة الجودة","مراجعة وفق قائمة جودة من 100 نقطة وموافقة بشرية نهائية قبل النشر."]],
 learn:"اعرف المزيد",features:["محتوى شهري متعدد اللغات","تصاميم إعلانية جاهزة للنشر","تخطط حملات كاملة","تقارير أداء دورية","تصميم متجاوب مع الجوال","سرعة وأمان عاليان","لوحات تحكم سهلة","دعم بثلاث لغات","دعم من الفريق خلال أيام العمل","أتمتة المهام المتكررة","إدارة ومتابعة العملاء","تكاملات قابلة للتوسع"],
 why_t:"لماذا NEXORA AI؟",why:[["قرار بشري نهائي","المؤسس هو المالك الوحيد وصاحب القرار النهائي. العمليات المالية والعقود والقرارات القانونية تتطلب موافقة بشرية صريحة دائماً."],["شفافية كاملة","لا ندّعي أبداً أن تكاملاً أو نشراً اكتمل وهو لم يكتمل. نعرض فقط معلومات حقيقية ومُتحقَّقاً منها."],["من الجزائر إلى العالم","مقرّنا الأول في وهران، الجزائر، ونستهدف أوروبا والخليج ثم العالم — بأسعار تنافسية وجودة عالمية."]],
 about_t:"من نحن",about_p1:"NEXORA AI شركة عالمية للذكاء الاصطناعي، تأسست في وهران، الجزائر، على يد مؤسسها ومالكها الوحيد محمد. نبدأ كوكالة خدمات ذكاء اصطناعي، ونطوّر منتجاتنا الخاصة: استوديو إعلامي للإنتاج بالذكاء الاصطناعي، ومحرك ذكاء اصطناعي محلي يعمل على الهواتف دون إنترنت.",about_p2:"يعمل وكلاؤنا الأذكياء على المهام الروتينية، بينما يبقى الإنسان صاحب القرار في كل ما هو مالي أو قانوني أو حساس أو لا يمكن التراجع عنه.",
@@ -341,20 +385,20 @@ plan1:"المبتدئة",plan2:"الأعمال",plan3:"المؤسسات",per_m:"
 p1f:["خدمة واحدة من اختيارك","محتوى أو موقع أساسي","دعم بالبريد الإلكتروني","تقرير شهري"],p2f:["خدمتان مجتمعتان","أتمتة سير عمل أساسية","دعم ذو أولوية","تقارير أسبوعية","اجتماع مراجعة شهري"],p3f:["كل الخدمات + حلول مخصصة","أتمتة متقدمة ووكلاء مخصصون","مدير حساب مخصص","دعم ذو أولوية","اتفاقية مخصصة عند الطلب"],
 choose:"اختر الخطة",custom:"مخصص",custom_note:"عرض سعر مخصص",
 portfolio_t:"أعمالنا",portfolio_s:"منتجات ومشاريع حقيقية نبنيها ونشغّلها داخل NEXORA AI.",
-portfolio_items:[["NEXORA Media Studio","منظومة إنتاج إعلامي بالذكاء الاصطناعي: بحث، تحقق، سكريبتات، تعليق صوتي، فيديو ومونتاج، ببوابة جودة من 100 نقطة.","قيد التطوير"],["NEXORA Local AI Engine v1.0","محرك ذكاء اصطناعي يعمل على هاتف أندرويد دون إنترنت بعد تنزيل النموذج، بمحادثة عربية وفرنسية وإنجليزية.","النسخة الأولى"],["إنتاج فيديوهات قصيرة يومياً","فيديوهات عمودية 9:16 بسكريبت وتعليق صوتي ومونتاج 1080p لتيك توك وفيسبوك ويوتيوب.","إنتاج مستمر"]],
+portfolio_items:[["NEXORA Media Studio","منظومة إنتاج إعلامي بالذكاء الاصطناعي: بحث، تحقق، سكريبتات، تعليق صوتي، فيديو ومونتاج، مع مراجعة وفق قائمة جودة من 100 نقطة.","قيد التطوير"],["NEXORA Local AI Engine v1.0","محرك ذكاء اصطناعي يعمل على هاتف أندرويد دون إنترنت بعد تنزيل النموذج، بمحادثة عربية وفرنسية وإنجليزية.","النسخة الأولى"],["إنتاج فيديوهات قصيرة يومياً","فيديوهات عمودية 9:16 بسكريبت وتعليق صوتي ومونتاج 1080p لتيك توك وفيسبوك ويوتيوب.","إنتاج مستمر"]],
 
 contact_t:"اتصل بنا",contact_s:"أخبرنا عن مشروعك وسنردّ خلال يوم عمل واحد.",
 name:"الاسم الكامل",email:"البريد الإلكتروني",company:"الشركة (اختياري)",service:"الخدمة المطلوبة",message:"رسالتك",send:"إرسال",sent_ok:"تم استلام رسالتك. شكراً لك!",check_inbox:"تم إنشاء حسابك — تحقق من بريدك الإلكتروني واضغط رابط التأكيد، ثم سجّل الدخول.",err_auth:"حدث خطأ — حاول مجدداً",
-faq_t:"الأسئلة الشائعة",faqs:[["هل التكاملات مفعّلة الآن؟","قاعدة البيانات متصلة الآن: Supabase PostgreSQL مع عزل كامل بين العملاء (RLS)، ونماذج الاتصال والطلبات والتذاكر تُحفظ فيها فعلاً. ونماذج الذكاء الاصطناعي متصلة عبر خادم NEXORA (المفتاح على الخادم فقط). أما n8n فلم تُربَط بعد. ولا توجد حالياً أي وسيلة دفع على الموقع."],["كيف تتم الموافقة على أعمال الوكلاء؟","كل إجراء حساس يقترحه وكيل ذكاء اصطناعي يدخل قائمة موافقات، ولا يُنفَّذ إلا بعد موافقة بشرية صريحة من المالك."],["هل يستطيع وكيل المالية تحويل الأموال؟","أبداً. وكيل المالية يسجّل المعلومات ويُعدّ الفواتير والتقارير وينبّه للمصاريف غير المعتادة فقط. لا يحوّل أموالاً ولا يغيّر بيانات بنكية."],["ما اللغات المدعومة؟","العربية (افتراضياً، RTL)، الفرنسية، والإنجليزية — في الواجهة والمحتوى والنماذج."],["أين تُحفظ بياناتي؟","تُحفظ بياناتك في قاعدة بيانات Supabase PostgreSQL (الاتحاد الأوروبي) مع عزل كامل بين العملاء (RLS): كل عميل يرى بياناته فقط. تُحفظ تفضيلات اللغة محلياً في متصفحك فقط."],["هل تنشرون المحتوى دون موافقتي؟","أبداً. كل محتوى يمرّ ببوابة جودة من 100 نقطة، والنشر أو أي قرار مالي أو تعاقدي يتطلب موافقة بشرية صريحة."],["هل يعمل NEXORA Local AI Engine دون إنترنت فعلاً؟","نعم، بعد تنزيل النموذج على هاتف أندرويد يعمل المحرك محلياً على الجهاز دون اتصال، بالعربية والفرنسية والإنجليزية."]],
+faq_t:"الأسئلة الشائعة",faqs:[["هل التكاملات مفعّلة الآن؟","قاعدة البيانات متصلة الآن: Supabase PostgreSQL مع عزل كامل بين العملاء (RLS)، ونماذج الاتصال والطلبات والتذاكر تُحفظ فيها فعلاً. ونماذج الذكاء الاصطناعي متصلة عبر خادم NEXORA (المفتاح على الخادم فقط). أما n8n فلم تُربَط بعد. ولا توجد حالياً أي وسيلة دفع على الموقع."],["كيف تتم الموافقة على أعمال الوكلاء؟","كل إجراء حساس يقترحه وكيل ذكاء اصطناعي يدخل قائمة موافقات، ولا يُنفَّذ إلا بعد موافقة بشرية صريحة من المالك."],["هل يستطيع وكيل المالية تحويل الأموال؟","أبداً. وكيل المالية يسجّل المعلومات ويُعدّ الفواتير والتقارير وينبّه للمصاريف غير المعتادة فقط. لا يحوّل أموالاً ولا يغيّر بيانات بنكية."],["ما اللغات المدعومة؟","العربية (افتراضياً، RTL)، الفرنسية، والإنجليزية — في الواجهة والمحتوى والنماذج."],["أين تُحفظ بياناتي؟","تُحفظ بياناتك في قاعدة بيانات Supabase PostgreSQL (الاتحاد الأوروبي) مع عزل كامل بين العملاء (RLS): كل عميل يرى بياناته فقط. يحفظ متصفحك تفضيل اللغة وجلسة تسجيل الدخول، إضافة إلى سجلات محلية خاصة بالمالك."],["هل تنشرون المحتوى دون موافقتي؟","أبداً. يُراجَع كل محتوى وفق قائمة جودة من 100 نقطة قبل التسليم، والنشر أو أي قرار مالي أو تعاقدي يتطلب موافقة بشرية صريحة."],["هل يعمل NEXORA Local AI Engine دون إنترنت فعلاً؟","نعم، بعد تنزيل النموذج على هاتف أندرويد يعمل المحرك محلياً على الجهاز دون اتصال، بالعربية والفرنسية والإنجليزية."]],
 privacy_t:"سياسة الخصوصية",terms_t:"الشروط والأحكام",
-priv:[["مبادئ GDPR","نطبّق مبادئ اللائحة الأوروبية لحماية البيانات لعملائنا في أوروبا: تقليل البيانات، الغرض المحدد، وحقوق الوصول والتصحيح والحذف."],["لا بيانات بطاقات","لا نخزّن أبداً بيانات بطاقات الدفع، ولا توجد حالياً أي وسيلة دفع على الموقع. ستظهر خيارات الدفع فقط عند ربط نظام دفع حقيقي بعد التحقق من أهليته القانونية لشركة جزائرية."],["سجل التدقيق","يُحفظ سجل التدقيق حالياً في متصفح المالك فقط ولا يُسجَّل بعد في قاعدة البيانات؛ وسيُسجَّل من الخادم فقط عند ربطه."],["أمان التصميم","المصادقة حقيقية عبر Supabase Auth من الخادم: كلمات مرور مشفّرة، وأقل الصلاحيات، وعزل كامل بين العملاء عبر RLS."]],
+priv:[["البيانات التي نجمعها","نموذج الاتصال: الاسم والبريد الإلكتروني والشركة (اختياري) والخدمة المطلوبة والرسالة واللغة. الحساب: ملف تعريف (الاسم والبريد الإلكتروني والشركة واللغة) وسجل عميل مرتبط به. طلبات المشاريع: العنوان والوصف والخدمة، إضافة إلى الميزانية والموعد المطلوب كنص داخل الوصف. تذاكر الدعم: الموضوع والرسالة."],["الغرض","نستخدم هذه البيانات فقط للرد على رسائلك وطلباتك، وتشغيل حسابك وبوابة العميل، وإدارة المشاريع والتذاكر، وحماية الحسابات. لا نبيع بياناتك."],["أين تُحفظ ومن يعالجها","تُحفظ البيانات في قاعدة بيانات Supabase PostgreSQL في الاتحاد الأوروبي (فرانكفورت) مع عزل كامل بين العملاء (RLS). الموقع مستضاف على Vercel. رسائل محادثة الوكلاء الخاصة بالمالك فقط تُرسَل إلى Google Gemini لإنتاج الرد؛ لا تُرسَل بيانات العملاء أو الزوار إلى Gemini."],["التخزين المحلي في المتصفح","يحفظ متصفحك: تفضيل اللغة، وجلسة تسجيل الدخول (Supabase Auth)، وسجلات محلية خاصة بالمالك (مثل المهام والموافقات والأسعار والإعدادات وسجل تدقيق محلي) تبقى في متصفح المالك ولا تُشارَك مع الزوار."],["مبادئ GDPR","نطبّق مبادئ اللائحة الأوروبية لحماية البيانات لعملائنا في أوروبا: تقليل البيانات، الغرض المحدد، وحقوق الوصول والتصحيح والحذف. هذه مبادئ نعمل بها، وليست شهادة اعتماد."],["لا بيانات بطاقات","لا نخزّن أبداً بيانات بطاقات الدفع، ولا توجد حالياً أي وسيلة دفع على الموقع."],["سجل التدقيق","قد تُسجَّل إجراءات المالك في جدول سجل التدقيق في قاعدة البيانات، ويبقى أيضاً سجل محلي في متصفح المالك موسوماً بأنه محلي فقط."],["أمان التصميم","المصادقة حقيقية عبر Supabase Auth من الخادم: كلمات المرور محفوظة بصيغة تجزئة (hashed) لا كنص واضح، وأقل الصلاحيات، وعزل كامل بين العملاء عبر RLS."]],
 terms_l:["الأسعار المعروضة إرشادية؛ عرض السعر الرسمي الصادر عن الفريق هو الملزم.","لا تُنفَّذ أي عملية مالية أو عقد أو قرار قانوني دون موافقة بشرية صريحة من المؤسس.","لا توجد حالياً أي وسيلة دفع على الموقع، ولا نخزّن بيانات بطاقات الدفع أبداً.","قد تُحدَّث هذه الشروط من وقت لآخر، وتسري النسخة المنشورة في هذه الصفحة."],
 login_t:"تسجيل الدخول",register_t:"إنشاء حساب عميل",password:"كلمة المرور",login_btn:"دخول",no_acc:"ليس لديك حساب؟",have_acc:"لديك حساب بالفعل؟",
-backend_off:"تعذّر إرسال رسالتك — حاول مجدداً.",backend_off_hint:"الخادم مرتبط، لكن الإرسال فشل. تحقق من اتصالك وحاول مجدداً، أو راسلنا مباشرة.",privacy_consent:"أوافق على معالجة بياناتي وفق سياسة الخصوصية.",privacy_notice:"بياناتك تُحفظ في قاعدة بيانات Supabase الآمنة. اقرأ سياسة الخصوصية.",skip_link:"تخطَّ إلى المحتوى",priv_retention_t:"الاحتفاظ بالبيانات",priv_retention_d:"تُحفظ بياناتك في قاعدة بيانات Supabase PostgreSQL، وتُحذف عند طلبك ذلك عبر نموذج الاتصال. تُحفظ تفضيلات اللغة محلياً في متصفحك فقط.",priv_rights_t:"حقوقك",priv_rights_d:"يمكنك طلب الوصول إلى بياناتك أو تصحيحها أو حذفها عبر نموذج الاتصال. تُحفظ تفضيلات اللغة محلياً في متصفحك.",
-err_email:"أدخل بريداً إلكترونياً صحيحاً",err_pass:"كلمة المرور 6 أحرف على الأقل",err_name:"أدخل الاسم",err_req:"هذا الحقل مطلوب",err_login:"بيانات الدخول غير صحيحة",err_exists:"هذا البريد مسجّل مسبقاً",
+backend_off:"تعذّر إرسال رسالتك — حاول مجدداً.",backend_off_hint:"الخادم مرتبط، لكن الإرسال فشل. تحقق من اتصالك وحاول مجدداً، أو راسلنا مباشرة.",privacy_consent:"أوافق على معالجة بياناتي وفق سياسة الخصوصية.",privacy_notice:"بياناتك تُحفظ في قاعدة بيانات Supabase الآمنة. اقرأ سياسة الخصوصية.",skip_link:"تخطَّ إلى المحتوى",priv_retention_t:"الاحتفاظ بالبيانات",priv_retention_d:"نحتفظ ببياناتك حتى تطلب حذفها؛ لا توجد بعد مدة احتفاظ ثابتة محددة. يمكنك طلب الحذف عبر نموذج الاتصال.",priv_rights_t:"حقوقك",priv_rights_d:"يمكنك طلب الوصول إلى بياناتك أو تصحيحها أو حذفها عبر نموذج الاتصال، وسنردّ على طلبك. إرسال النموذج يعني موافقتك على معالجة البيانات التي تقدمها وفق هذه السياسة.",
+err_email:"أدخل بريداً إلكترونياً صحيحاً",err_pass:"كلمة المرور 6 أحرف على الأقل",err_name:"أدخل الاسم",err_req:"هذا الحقل مطلوب",err_login:"بيانات الدخول غير صحيحة",err_exists:"هذا البريد مسجّل مسبقاً",svc_neutral:"خدمة NEXORA",local_only:"محفوظ في هذا المتصفح فقط — ليس بعد في قاعدة البيانات",agent_owner_err:"سجّل الدخول كمالك لاستخدام ردود الوكلاء.",err_too_long:"النص طويل جداً — اختصره وحاول مجدداً",err_validation:"تحقق من الحقول وحاول مجدداً.",audit_db:"سجل قاعدة البيانات",audit_local:"السجل المحلي",
 welcome:"مرحباً",logout_ok:"تم تسجيل الخروج",
 pt:{dash:"نظرة عامة",newreq:"طلب مشروع جديد",myreq:"طلباتي وعروض الأسعار",inv:"الفواتير",prog:"تقدّم المشاريع",deliv:"التسليمات",tickets:"تذاكر الدعم",settings:"إعدادات الحساب"},
-req_t:"طلب مشروع جديد",req_desc:"اختر الخدمة واشرح احتياجك. سيُعدّ الفريق عرض سعر للمراجعة.",budget:"الميزانية التقديرية (USD)",deadline:"الموعد المطلوب",desc:"وصف الاحتياج",submit:"إرسال الطلب",req_ok:"تم إرسال طلبك. أُنشئ عرض سعر بانتظار مراجعة الفريق.",
+req_t:"طلب مشروع جديد",req_desc:"اختر الخدمة واشرح احتياجك. سيراجع الفريق طلبك ويردّ عليك.",budget:"الميزانية التقديرية (USD)",deadline:"الموعد المطلوب",desc:"وصف الاحتياج",submit:"إرسال الطلب",req_ok:"تم استلام طلبك. سنراجعه ونردّ عليك.",
 status:{pending:"قيد المراجعة",quoted:"تم إرسال عرض السعر",approved:"معتمد",inprogress:"قيد التنفيذ",delivered:"تم التسليم",paid:"مدفوعة",unpaid:"بانتظار الدفع",open:"مفتوحة",closed:"مغلقة",active:"نشط",paused:"متوقف"},
 amount:"المبلغ",date:"التاريخ",title:"العنوان",actions:"إجراءات",search:"بحث…",filter_all:"الكل",no_data:"لا توجد بيانات بعد.",view:"عرض",
 ticket_new:"تذكرة جديدة",ticket_subj:"الموضوع",ticket_msg:"وصف المشكلة أو الطلب",ticket_ok:"تم إنشاء التذكرة",
@@ -387,12 +431,12 @@ fr:{dir:"ltr",site_title:"NEXORA AI — Entreprise mondiale d'automatisation IA"
 nav:{home:"Accueil",about:"À propos",services:"Services",pricing:"Tarifs",portfolio:"Réalisations",contact:"Contact",faq:"FAQ",arch:"Architecture",start:"Démarrer",login:"Connexion",register:"Créer un compte",logout:"Déconnexion",portal:"Portail client",owner:"Tableau du propriétaire",admin:"Administration",agents:"Centre des agents"},
 hero_t:"Une automatisation intelligente pour grandir à l'international",hero_s:"NEXORA AI, entreprise d'IA basée en Algérie, sert l'Europe, le Golfe et le monde : marketing, sites et automatisation, un studio média qui produit du contenu de la recherche au montage, des vidéos courtes et un moteur IA qui tourne sur le téléphone sans internet — avec une décision humaine finale à chaque étape sensible.",
 cta_start:"Demander un projet",cta_services:"Découvrir les services",
-hero_pts:["Agents IA supervisés par des humains","Contrôle qualité sur 100 points avant toute publication","Approbation explicite avant toute opération financière ou juridique","Trois langues : arabe, français, anglais"],
+hero_pts:["Agents IA supervisés par des humains","Revue du contenu selon une checklist qualité de 100 points avant publication","Approbation explicite avant toute opération financière ou juridique","Trois langues : arabe, français, anglais"],
 svc_t:"Nos services",svc_s:"Onze pôles spécialisés, un seul objectif : votre croissance — du marketing et de l'automatisation à la production média, à l'IA locale, à l'audit et au suivi continu.",
 mkt:"NEXORA Marketing",mkt_d:"Contenu social assisté par IA, créas publicitaires, planification de campagnes et rédaction multilingue.",
 web:"NEXORA Web",web_d:"Sites d'entreprise, pages de destination et applications web rapides et sécurisées.",
 auto:"NEXORA Automation",auto_d:"Assistants support IA, automatisation des flux, gestion des prospects et des processus métier.",
-media:"NEXORA Media Studio",media_d:"Studio de production média par IA : recherche sourcée, vérification des faits, scripts, voix off, vidéo et montage — avec un contrôle qualité sur 100 points avant livraison.",media_f:["Recherche de sources fiables et officielles","Vérification des faits avant publication","Script et voix off en trois langues","Contrôle qualité /100 et approbation humaine"],
+media:"NEXORA Media Studio",media_d:"Studio de production média par IA : recherche sourcée, vérification des faits, scripts, voix off, vidéo et montage — avec revue selon une checklist qualité de 100 points avant livraison.",media_f:["Recherche de sources fiables et officielles","Vérification des faits avant publication","Script et voix off en trois langues","Revue checklist qualité /100 et approbation humaine"],
 video:"NEXORA Short-Form Video",video_d:"Vidéos courtes verticales pour TikTok, Facebook et YouTube : accroche forte, script, voix off et montage professionnel en 1080p.",video_f:["Vertical 9:16 pour TikTok, Facebook et YouTube","Script avec accroche dès la première seconde","Voix off et textes à l'écran","Montage final en 1080p"],
 localai:"NEXORA Local AI Engine",localai_d:"Un moteur IA qui tourne entièrement sur un smartphone Android, sans internet après le téléchargement du modèle : discussion en arabe, français et anglais, données conservées sur l'appareil.",localai_f:["Fonctionne hors ligne après téléchargement du modèle","Arabe / français / anglais","Les données restent sur le téléphone","Conçu pour les smartphones Android"],
 audit:"NEXORA AI Audit",audit_d:"Audit complet d'un site construit par IA : vérification des affirmations, chiffres et témoignages, objectif et premier écran, accessibilité et mobile, erreurs de mise en page, SEO de base et propriété — avec rapport écrit, captures et liste de correctifs.",audit_f:["Vérification de chaque chiffre, note et témoignage","Objectif et premier écran revus sur mobile","Accessibilité et erreurs de mise en page","Rapport écrit avec captures et correctifs"],
@@ -403,7 +447,7 @@ care:"NEXORA Ongoing Care",care_d:"Suivi continu de votre site : mises à jour, 
 custom_quote:"Devis personnalisé",
 new_badge:"Nouveau",
 quality_t:"La méthode du studio : de l'idée à la publication",quality_s:"Chaque contenu suit la chaîne de production rigoureuse de NEXORA Media Studio — et rien n'est publié sans approbation humaine.",
-quality_steps:[["Recherche","Collecte d'informations de sources fiables et officielles."],["Vérification","Contrôle des faits et des chiffres avant toute écriture."],["Script","Texte structuré, accroche forte et structure claire."],["Voix & vidéo","Voix off et scènes générées avec soin."],["Montage","Rythme, textes à l'écran et qualité 1080p."],["Contrôle qualité","Note sur 100 points et approbation humaine finale avant publication."]],
+quality_steps:[["Recherche","Collecte d'informations de sources fiables et officielles."],["Vérification","Contrôle des faits et des chiffres avant toute écriture."],["Script","Texte structuré, accroche forte et structure claire."],["Voix & vidéo","Voix off et scènes générées avec soin."],["Montage","Rythme, textes à l'écran et qualité 1080p."],["Revue qualité","Revue selon une checklist qualité de 100 points et approbation humaine finale avant publication."]],
 learn:"En savoir plus",features:["Contenu mensuel multilingue","Créas publicitaires prêtes à publier","Campagnes planifiées de bout en bout","Rapports de performance réguliers","Design adapté au mobile","Vitesse et sécurité élevées","Tableaux de bord simples","Support en trois langues","Support de l'équipe les jours ouvrés","Automatisation des tâches répétitives","Gestion et suivi des prospects","Intégrations évolutives"],
 why_t:"Pourquoi NEXORA AI ?",why:[["Décision humaine finale","Le fondateur est l'unique propriétaire et décideur final. Finances, contrats et décisions juridiques exigent toujours une approbation humaine explicite."],["Transparence totale","Nous ne prétendons jamais qu'une intégration ou un déploiement est terminé s'il ne l'est pas. Nous n'affichons que des informations réelles et vérifiées."],["De l'Algérie vers le monde","Basés à Oran, Algérie, nous visons l'Europe et le Golfe, puis le monde — à prix compétitifs et qualité mondiale."]],
 about_t:"À propos",about_p1:"NEXORA AI est une entreprise mondiale d'IA, fondée à Oran, en Algérie, par son fondateur et unique propriétaire, Mohamed. Nous démarrons comme agence de services IA et développons nos propres produits : un studio de production média par IA et un moteur IA local qui tourne sur les téléphones sans internet.",about_p2:"Nos agents IA exécutent les tâches routinières, tandis que l'humain reste décideur pour tout ce qui est financier, juridique, sensible ou irréversible.",
@@ -413,20 +457,20 @@ plan1:"Starter",plan2:"Business",plan3:"Enterprise",per_m:"/ mois",popular:"Le p
 p1f:["Un service au choix","Contenu ou site de base","Support par e-mail","Rapport mensuel"],p2f:["Deux services combinés","Automatisation de base","Support prioritaire","Rapports hebdomadaires","Réunion mensuelle"],p3f:["Tous les services + sur mesure","Automatisation avancée, agents dédiés","Account manager dédié","Support prioritaire","Contrat de service sur mesure"],
 choose:"Choisir",custom:"Sur mesure",custom_note:"Devis sur mesure",
 portfolio_t:"Nos réalisations",portfolio_s:"Des produits et projets réels que nous construisons et exploitons chez NEXORA AI.",
-portfolio_items:[["NEXORA Media Studio","Système de production média par IA : recherche, vérification, scripts, voix off, vidéo et montage, avec contrôle qualité sur 100 points.","En développement"],["NEXORA Local AI Engine v1.0","Moteur IA qui tourne sur un smartphone Android sans internet après téléchargement du modèle, en arabe, français et anglais.","Première version"],["Production quotidienne de vidéos courtes","Vidéos verticales 9:16 avec script, voix off et montage 1080p pour TikTok, Facebook et YouTube.","Production continue"]],
+portfolio_items:[["NEXORA Media Studio","Système de production média par IA : recherche, vérification, scripts, voix off, vidéo et montage, avec revue selon une checklist qualité de 100 points.","En développement"],["NEXORA Local AI Engine v1.0","Moteur IA qui tourne sur un smartphone Android sans internet après téléchargement du modèle, en arabe, français et anglais.","Première version"],["Production quotidienne de vidéos courtes","Vidéos verticales 9:16 avec script, voix off et montage 1080p pour TikTok, Facebook et YouTube.","Production continue"]],
 
 contact_t:"Contactez-nous",contact_s:"Parlez-nous de votre projet ; réponse sous un jour ouvré.",
 name:"Nom complet",email:"E-mail",company:"Entreprise (optionnel)",service:"Service souhaité",message:"Votre message",send:"Envoyer",sent_ok:"Message reçu. Merci !",check_inbox:"Compte créé — vérifiez votre boîte e-mail et cliquez sur le lien de confirmation, puis connectez-vous.",err_auth:"Une erreur est survenue — veuillez réessayer",
-faq_t:"Questions fréquentes",faqs:[["Les intégrations sont-elles actives ?","La base de données est connectée : Supabase PostgreSQL avec un isolement complet entre clients (RLS) ; les formulaires de contact, de demande et de ticket y sont bien enregistrés. Les modèles IA sont reliés via le serveur NEXORA (clé côté serveur uniquement). n8n n'est pas encore relié. Aucun moyen de paiement n'est disponible sur le site pour le moment."],["Comment les actions des agents sont-elles approuvées ?","Toute action sensible proposée par un agent entre dans une file d'approbation et n'est exécutée qu'après approbation humaine explicite du propriétaire."],["L'agent Finance peut-il transférer de l'argent ?","Jamais. Il enregistre les informations, prépare factures et rapports, et signale les dépenses inhabituelles. Il ne transfère pas d'argent et ne modifie pas les coordonnées bancaires."],["Quelles langues sont supportées ?","Arabe (par défaut, RTL), français et anglais — interface, contenu et formulaires."],["Où sont mes données ?","Vos données sont stockées dans la base Supabase PostgreSQL (Union européenne) avec un isolement complet entre clients (RLS) : chaque client ne voit que ses propres données. Votre préférence de langue reste stockée localement dans votre navigateur."],["Publiez-vous du contenu sans mon approbation ?","Jamais. Chaque contenu passe un contrôle qualité sur 100 points, et la publication comme toute décision financière ou contractuelle exige une approbation humaine explicite."],["NEXORA Local AI Engine fonctionne-t-il vraiment hors ligne ?","Oui : une fois le modèle téléchargé sur un smartphone Android, le moteur tourne localement sur l'appareil, sans connexion, en arabe, français et anglais."]],
+faq_t:"Questions fréquentes",faqs:[["Les intégrations sont-elles actives ?","La base de données est connectée : Supabase PostgreSQL avec un isolement complet entre clients (RLS) ; les formulaires de contact, de demande et de ticket y sont bien enregistrés. Les modèles IA sont reliés via le serveur NEXORA (clé côté serveur uniquement). n8n n'est pas encore relié. Aucun moyen de paiement n'est disponible sur le site pour le moment."],["Comment les actions des agents sont-elles approuvées ?","Toute action sensible proposée par un agent entre dans une file d'approbation et n'est exécutée qu'après approbation humaine explicite du propriétaire."],["L'agent Finance peut-il transférer de l'argent ?","Jamais. Il enregistre les informations, prépare factures et rapports, et signale les dépenses inhabituelles. Il ne transfère pas d'argent et ne modifie pas les coordonnées bancaires."],["Quelles langues sont supportées ?","Arabe (par défaut, RTL), français et anglais — interface, contenu et formulaires."],["Où sont mes données ?","Vos données sont stockées dans la base Supabase PostgreSQL (Union européenne) avec un isolement complet entre clients (RLS) : chaque client ne voit que ses propres données. Votre navigateur conserve votre préférence de langue, votre session de connexion et des enregistrements locaux propres au propriétaire."],["Publiez-vous du contenu sans mon approbation ?","Jamais. Chaque contenu est relu selon une checklist qualité de 100 points avant livraison, et la publication comme toute décision financière ou contractuelle exige une approbation humaine explicite."],["NEXORA Local AI Engine fonctionne-t-il vraiment hors ligne ?","Oui : une fois le modèle téléchargé sur un smartphone Android, le moteur tourne localement sur l'appareil, sans connexion, en arabe, français et anglais."]],
 privacy_t:"Politique de confidentialité",terms_t:"Conditions d'utilisation",
-priv:[["Principes RGPD","Nous appliquons les principes du RGPD pour nos clients européens : minimisation des données, finalité déterminée, droits d'accès, de rectification et d'effacement."],["Aucune donnée de carte","Nous ne stockons jamais les données de cartes bancaires, et aucun moyen de paiement n'est disponible sur le site pour le moment. Les options de paiement n'apparaîtront que lorsqu'un vrai système de paiement sera connecté, après vérification de son éligibilité légale pour une entreprise algérienne."],["Piste d'audit","Le journal est pour l'instant conservé uniquement dans le navigateur du propriétaire et n'est pas encore écrit dans la base de données ; il sera écrit côté serveur uniquement une fois relié."],["Sécurité dès la conception","L'authentification est réelle, via Supabase Auth côté serveur : mots de passe chiffrés, moindre privilège et isolement complet entre clients grâce à RLS."]],
+priv:[["Données que nous collectons","Formulaire de contact : nom, e-mail, entreprise (optionnel), service souhaité, message et langue. Compte : profil (nom, e-mail, entreprise, langue) et fiche client associée. Demandes de projet : titre, description et service, plus le budget et le délai souhaité en texte dans la description. Tickets de support : sujet et message."],["Finalité","Nous utilisons ces données uniquement pour répondre à vos messages et demandes, faire fonctionner votre compte et le portail client, gérer projets et tickets, et protéger les comptes. Nous ne vendons pas vos données."],["Hébergement et sous-traitants","Les données sont stockées dans la base Supabase PostgreSQL dans l'Union européenne (Francfort), avec un isolement complet entre clients (RLS). Le site est hébergé sur Vercel. Seuls les messages du propriétaire dans le chat des agents sont envoyés à Google Gemini pour produire la réponse ; aucune donnée client ou visiteur n'est envoyée à Gemini."],["Stockage local dans le navigateur","Votre navigateur conserve : votre préférence de langue, votre session de connexion (Supabase Auth) et des enregistrements locaux propres au propriétaire (tâches, approbations, tarifs, réglages, journal local), qui restent dans le navigateur du propriétaire et ne sont pas partagés avec les visiteurs."],["Principes RGPD","Nous appliquons les principes du RGPD pour nos clients européens : minimisation des données, finalité déterminée, droits d'accès, de rectification et d'effacement. Ce sont des principes que nous suivons, pas une certification."],["Aucune donnée de carte","Nous ne stockons jamais les données de cartes bancaires, et aucun moyen de paiement n'est disponible sur le site pour le moment."],["Piste d'audit","Les actions du propriétaire peuvent être écrites dans la table d'audit de la base de données ; un journal local, étiqueté comme local uniquement, reste aussi dans le navigateur du propriétaire."],["Sécurité dès la conception","L'authentification est réelle, via Supabase Auth côté serveur : mots de passe hachés (hashed), jamais en clair, moindre privilège et isolement complet entre clients grâce à RLS."]],
 terms_l:["Les prix affichés sont indicatifs ; seul le devis officiel de l'équipe est contractuel.","Aucune opération financière, contractuelle ou juridique n'est exécutée sans approbation humaine explicite du fondateur.","Aucun moyen de paiement n'est disponible sur le site pour le moment ; nous ne stockons aucune donnée de carte bancaire.","Ces conditions peuvent être mises à jour ; la version publiée ici fait foi."],
 login_t:"Connexion",register_t:"Créer un compte client",password:"Mot de passe",login_btn:"Se connecter",no_acc:"Pas encore de compte ?",have_acc:"Déjà un compte ?",
-backend_off:"Votre message n'a pas pu être envoyé — réessayez.",backend_off_hint:"Le backend est connecté, mais l'envoi a échoué. Vérifiez votre connexion et réessayez, ou contactez-nous directement.",privacy_consent:"J'accepte le traitement de mes données conformément à la politique de confidentialité.",privacy_notice:"Vos données sont stockées dans la base Supabase sécurisée. Lisez la politique de confidentialité.",skip_link:"Aller au contenu",priv_retention_t:"Conservation des données",priv_retention_d:"Vos données sont conservées dans la base Supabase PostgreSQL et supprimées à votre demande via le formulaire de contact. Votre préférence de langue est stockée localement dans votre navigateur.",priv_rights_t:"Vos droits",priv_rights_d:"Vous pouvez demander l'accès, la rectification ou la suppression de vos données via le formulaire de contact. Votre préférence de langue est stockée localement dans votre navigateur.",
-err_email:"Entrez un e-mail valide",err_pass:"Mot de passe : 6 caractères minimum",err_name:"Entrez votre nom",err_req:"Ce champ est requis",err_login:"Identifiants incorrects",err_exists:"Cet e-mail est déjà enregistré",
+backend_off:"Votre message n'a pas pu être envoyé — réessayez.",backend_off_hint:"Le backend est connecté, mais l'envoi a échoué. Vérifiez votre connexion et réessayez, ou contactez-nous directement.",privacy_consent:"J'accepte le traitement de mes données conformément à la politique de confidentialité.",privacy_notice:"Vos données sont stockées dans la base Supabase sécurisée. Lisez la politique de confidentialité.",skip_link:"Aller au contenu",priv_retention_t:"Conservation des données",priv_retention_d:"Nous conservons vos données jusqu'à ce que vous demandiez leur suppression ; aucune durée de conservation fixe n'est encore définie. Vous pouvez demander la suppression via le formulaire de contact.",priv_rights_t:"Vos droits",priv_rights_d:"Vous pouvez demander l'accès, la rectification ou la suppression de vos données via le formulaire de contact, et nous répondrons à votre demande. Envoyer le formulaire vaut consentement au traitement des données fournies selon cette politique.",
+err_email:"Entrez un e-mail valide",err_pass:"Mot de passe : 6 caractères minimum",err_name:"Entrez votre nom",err_req:"Ce champ est requis",err_login:"Identifiants incorrects",err_exists:"Cet e-mail est déjà enregistré",svc_neutral:"Service NEXORA",local_only:"Enregistré dans ce navigateur uniquement — pas encore dans la base de données",agent_owner_err:"Connectez-vous en tant que propriétaire pour utiliser les réponses des agents.",err_too_long:"Texte trop long — raccourcissez-le et réessayez",err_validation:"Vérifiez les champs et réessayez.",audit_db:"Journal en base de données",audit_local:"Journal local",
 welcome:"Bienvenue",logout_ok:"Déconnexion effectuée",
 pt:{dash:"Aperçu",newreq:"Nouvelle demande",myreq:"Mes demandes & devis",inv:"Factures",prog:"Avancement",deliv:"Livrables",tickets:"Tickets support",settings:"Paramètres du compte"},
-req_t:"Nouvelle demande de projet",req_desc:"Choisissez un service et décrivez votre besoin. L'équipe préparera un devis.",budget:"Budget estimé (USD)",deadline:"Délai souhaité",desc:"Description du besoin",submit:"Envoyer la demande",req_ok:"Demande envoyée. Un devis est en préparation.",
+req_t:"Nouvelle demande de projet",req_desc:"Choisissez un service et décrivez votre besoin. L'équipe examinera votre demande et vous répondra.",budget:"Budget estimé (USD)",deadline:"Délai souhaité",desc:"Description du besoin",submit:"Envoyer la demande",req_ok:"Demande reçue. Nous l'examinerons et vous répondrons.",
 status:{pending:"En revue",quoted:"Devis envoyé",approved:"Approuvé",inprogress:"En cours",delivered:"Livré",paid:"Payée",unpaid:"En attente de paiement",open:"Ouvert",closed:"Fermé",active:"Actif",paused:"En pause"},
 amount:"Montant",date:"Date",title:"Titre",actions:"Actions",search:"Rechercher…",filter_all:"Tous",no_data:"Aucune donnée pour le moment.",view:"Voir",
 ticket_new:"Nouveau ticket",ticket_subj:"Objet",ticket_msg:"Décrivez votre problème ou demande",ticket_ok:"Ticket créé",
@@ -459,12 +503,12 @@ en:{dir:"ltr",site_title:"NEXORA AI — Global AI Automation Company",meta_desc:
 nav:{home:"Home",about:"About",services:"Services",pricing:"Pricing",portfolio:"Portfolio",contact:"Contact",faq:"FAQ",arch:"Architecture",start:"Get started",login:"Log in",register:"Register",logout:"Log out",portal:"Client portal",owner:"Owner dashboard",admin:"Admin",agents:"Agent center"},
 hero_t:"Smart automation that grows your business worldwide",hero_s:"NEXORA AI is an AI company headquartered in Algeria, serving Europe, the Gulf and the world: marketing, websites and automation, a media studio that produces content from research to montage, short-form video, and an AI engine that runs on your phone with no internet — with a final human decision at every sensitive step.",
 cta_start:"Request a project",cta_services:"Explore services",
-hero_pts:["AI agents working under human supervision","100-point quality gate before anything is published","Explicit approval before any financial or legal action","Three languages: Arabic, French, English"],
+hero_pts:["AI agents working under human supervision","Content reviewed against a 100-point quality checklist before publication","Explicit approval before any financial or legal action","Three languages: Arabic, French, English"],
 svc_t:"Our services",svc_s:"Eleven specialised units, one goal: growing your business — from marketing and automation to media production, local AI, audits and ongoing care.",
 mkt:"NEXORA Marketing",mkt_d:"AI-assisted social media content, advertising creatives, campaign planning and multilingual copywriting.",
 web:"NEXORA Web",web_d:"Business websites, landing pages and fast, secure web application development.",
 auto:"NEXORA Automation",auto_d:"AI customer support assistants, workflow automation, lead management and business process automation.",
-media:"NEXORA Media Studio",media_d:"An AI media-production studio: research from trusted sources, fact-checking, scriptwriting, voiceover, video production and montage — with a 100-point quality gate before delivery.",media_f:["Research from trusted, official sources","Fact-checking before publication","Scripts and voiceover in three languages","100-point quality gate and human approval"],
+media:"NEXORA Media Studio",media_d:"An AI media-production studio: research from trusted sources, fact-checking, scriptwriting, voiceover, video production and montage — with review against a 100-point quality checklist before delivery.",media_f:["Research from trusted, official sources","Fact-checking before publication","Scripts and voiceover in three languages","100-point quality checklist review and human approval"],
 video:"NEXORA Short-Form Video",video_d:"Vertical short-form videos for TikTok, Facebook and YouTube: a strong hook, script, voiceover and professional montage in 1080p.",video_f:["Vertical 9:16 for TikTok, Facebook and YouTube","Scripts hooked from the first second","Voiceover and on-screen text","Final montage in 1080p"],
 localai:"NEXORA Local AI Engine",localai_d:"An AI engine that runs entirely on an Android smartphone with no internet after the model download: chat in Arabic, French and English, with your data staying on your device.",localai_f:["Works offline after the model download","Arabic / French / English","Data stays on the phone","Built for Android smartphones"],
 audit:"NEXORA AI Audit",audit_d:"A complete audit of an AI-built website: checking claims, numbers and testimonials, goal and first screen, accessibility and mobile, layout bugs, SEO basics and ownership — with a written report, screenshots and a fix list.",audit_f:["Every number, rating and testimonial checked","Goal and first screen reviewed on mobile","Accessibility and layout-bug check","Written report with screenshots and fixes"],
@@ -475,7 +519,7 @@ care:"NEXORA Ongoing Care",care_d:"Ongoing care for your website: updates, backu
 custom_quote:"Custom quote",
 new_badge:"New",
 quality_t:"The studio method: from idea to publication",quality_s:"Every piece of content passes through the NEXORA Media Studio production chain — and nothing is published without human approval.",
-quality_steps:[["Research","Gathering information from trusted, official sources."],["Fact-check","Verifying facts and figures before any writing."],["Script","A tight script with a strong hook and clear structure."],["Voice & video","Voiceover and carefully generated scenes."],["Montage","Pacing, on-screen text and 1080p quality."],["Quality gate","A 100-point score and final human approval before publication."]],
+quality_steps:[["Research","Gathering information from trusted, official sources."],["Fact-check","Verifying facts and figures before any writing."],["Script","A tight script with a strong hook and clear structure."],["Voice & video","Voiceover and carefully generated scenes."],["Montage","Pacing, on-screen text and 1080p quality."],["Quality review","Review against a 100-point quality checklist and final human approval before publication."]],
 learn:"Learn more",features:["Monthly multilingual content","Ad creatives ready to publish","End-to-end campaign planning","Regular performance reports","Mobile-responsive design","High speed and security","Simple dashboards","Support in three languages","Support from the team on business days","Repetitive task automation","Lead management & follow-up","Scalable integrations"],
 why_t:"Why NEXORA AI?",why:[["Final human decision","The founder is the sole owner and final decision-maker. Financial transactions, contracts and legal decisions always require explicit human approval."],["Full transparency","We never pretend an integration or deployment is complete when it is not. We only display real, verified information."],["From Algeria to the world","Headquartered in Oran, Algeria, targeting Europe and the Gulf, then worldwide — competitive pricing, world-class quality."]],
 about_t:"About us",about_p1:"NEXORA AI is a global AI company founded in Oran, Algeria, by its founder and sole owner, Mohamed. We start as an AI services agency and build our own products: an AI media-production studio and a local AI engine that runs on phones with no internet.",about_p2:"Our AI agents handle routine work, while humans stay in charge of anything financial, legal, sensitive or irreversible.",
@@ -485,20 +529,20 @@ plan1:"Starter",plan2:"Business",plan3:"Enterprise",per_m:"/ month",popular:"Mos
 p1f:["One service of your choice","Basic content or website","Email support","Monthly report"],p2f:["Two combined services","Basic workflow automation","Priority support","Weekly reports","Monthly review meeting"],p3f:["All services + custom work","Advanced automation, dedicated agents","Dedicated account manager","Priority support","Custom service agreement on request"],
 choose:"Choose plan",custom:"Custom",custom_note:"Custom quotation",
 portfolio_t:"Our work",portfolio_s:"Real products and projects we build and run inside NEXORA AI.",
-portfolio_items:[["NEXORA Media Studio","An AI media-production system: research, fact-checking, scripts, voiceover, video and montage, with a 100-point quality gate.","In development"],["NEXORA Local AI Engine v1.0","An AI engine that runs on an Android smartphone with no internet after the model download, chatting in Arabic, French and English.","First version"],["Daily short-form video production","Vertical 9:16 videos with scripts, voiceover and 1080p montage for TikTok, Facebook and YouTube.","Ongoing production"]],
+portfolio_items:[["NEXORA Media Studio","An AI media-production system: research, fact-checking, scripts, voiceover, video and montage, with review against a 100-point quality checklist.","In development"],["NEXORA Local AI Engine v1.0","An AI engine that runs on an Android smartphone with no internet after the model download, chatting in Arabic, French and English.","First version"],["Daily short-form video production","Vertical 9:16 videos with scripts, voiceover and 1080p montage for TikTok, Facebook and YouTube.","Ongoing production"]],
 
 contact_t:"Contact us",contact_s:"Tell us about your project and we will reply within one business day.",
 name:"Full name",email:"Email",company:"Company (optional)",service:"Service needed",message:"Your message",send:"Send",sent_ok:"Message received. Thank you!",check_inbox:"Account created — check your inbox and click the confirmation link, then sign in.",err_auth:"Something went wrong — please try again",
-faq_t:"Frequently asked questions",faqs:[["Are integrations live now?","The database is connected: Supabase PostgreSQL with full per-customer isolation (RLS), and the contact, request and ticket forms really save into it. The AI models are connected through the NEXORA server endpoint (the key stays server-side). n8n is not connected yet. No payment option is available on the site at the moment."],["How are agent actions approved?","Every sensitive action proposed by an AI agent enters an approval queue and is only executed after explicit human approval by the owner."],["Can the Finance Agent transfer money?","Never. It records financial information, prepares invoices and reports, and flags unusual expenses only. It never transfers money or changes bank details."],["Which languages are supported?","Arabic (default, RTL), French and English — across interface, content and forms."],["Where is my data stored?","Your data is stored in the Supabase PostgreSQL database (European Union) with full per-customer isolation (RLS): each customer sees only their own data. Your language preference is stored locally in your browser only."],["Do you publish content without my approval?","Never. Every piece of content passes a 100-point quality gate, and publication — like any financial or contractual decision — requires explicit human approval."],["Does NEXORA Local AI Engine really work offline?","Yes. Once the model is downloaded to an Android smartphone, the engine runs locally on the device with no connection, in Arabic, French and English."]],
+faq_t:"Frequently asked questions",faqs:[["Are integrations live now?","The database is connected: Supabase PostgreSQL with full per-customer isolation (RLS), and the contact, request and ticket forms really save into it. The AI models are connected through the NEXORA server endpoint (the key stays server-side). n8n is not connected yet. No payment option is available on the site at the moment."],["How are agent actions approved?","Every sensitive action proposed by an AI agent enters an approval queue and is only executed after explicit human approval by the owner."],["Can the Finance Agent transfer money?","Never. It records financial information, prepares invoices and reports, and flags unusual expenses only. It never transfers money or changes bank details."],["Which languages are supported?","Arabic (default, RTL), French and English — across interface, content and forms."],["Where is my data stored?","Your data is stored in the Supabase PostgreSQL database (European Union) with full per-customer isolation (RLS): each customer sees only their own data. Your browser stores your language preference, your sign-in session, and owner-only local records."],["Do you publish content without my approval?","Never. Content is reviewed against a 100-point quality checklist before delivery, and publication — like any financial or contractual decision — requires explicit human approval."],["Does NEXORA Local AI Engine really work offline?","Yes. Once the model is downloaded to an Android smartphone, the engine runs locally on the device with no connection, in Arabic, French and English."]],
 privacy_t:"Privacy policy",terms_t:"Terms & conditions",
-priv:[["GDPR principles","We apply GDPR principles for European customers: data minimisation, defined purpose, and rights of access, rectification and erasure."],["No card details","We never store payment card details, and no payment option is available on the site at the moment. Payment options will only appear once a real payment system is connected, after verifying its legal eligibility for an Algerian business."],["Audit trail","The audit log is currently kept only in the owner's browser and is not yet written to the database; it will be recorded server-side only once connected."],["Security by design","Authentication is real, via server-side Supabase Auth: hashed passwords, least privilege, and full per-customer isolation with RLS."]],
+priv:[["Data we collect","Contact form: name, email, company (optional), service needed, message and language. Account: a profile (name, email, company, language) and a linked customer record. Project requests: title, description and service, plus budget and desired deadline as text inside the description. Support tickets: subject and message."],["Purpose","We use this data only to reply to your messages and requests, run your account and the client portal, manage projects and tickets, and protect accounts. We do not sell your data."],["Storage and processors","Data is stored in the Supabase PostgreSQL database in the European Union (Frankfurt) with full per-customer isolation (RLS). The site is hosted on Vercel. Only the owner's agent-chat messages are sent to Google Gemini to produce the reply; no customer or visitor data is sent to Gemini."],["Local browser storage","Your browser stores: your language preference, your sign-in session (Supabase Auth), and owner-only local records (such as tasks, approvals, prices, settings and a local audit log) that stay in the owner's browser and are not shared with visitors."],["GDPR principles","We apply GDPR principles for European customers: data minimisation, defined purpose, and rights of access, rectification and erasure. These are principles we work to, not a certification."],["No card details","We never store payment card details, and no payment option is available on the site at the moment."],["Audit trail","Owner actions may be written to the audit-log table in the database; a local log, labelled local-only, also remains in the owner's browser."],["Security by design","Authentication is real, via server-side Supabase Auth: hashed passwords, never plain text, least privilege, and full per-customer isolation with RLS."]],
 terms_l:["Displayed prices are indicative; the official quotation issued by the team is binding.","No financial transaction, contract or legal decision is executed without explicit human approval from the founder.","No payment option is available on the site at the moment, and we never store payment card details.","These terms may be updated from time to time; the version published here applies."],
 login_t:"Log in",register_t:"Create a client account",password:"Password",login_btn:"Log in",no_acc:"No account yet?",have_acc:"Already have an account?",
-backend_off:"Your message could not be sent — please try again.",backend_off_hint:"The backend is connected, but sending failed. Check your connection and try again, or contact us directly.",privacy_consent:"I agree to my data being processed under the privacy policy.",privacy_notice:"Your data is stored in the secure Supabase database. Read the privacy policy.",skip_link:"Skip to content",priv_retention_t:"Data retention",priv_retention_d:"Your data is stored in the Supabase PostgreSQL database and deleted when you request it via the contact form. Your language preference is stored locally in your browser only.",priv_rights_t:"Your rights",priv_rights_d:"You can request access to, correction of, or deletion of your data via the contact form. Your language preference is stored locally in your browser.",
-err_email:"Enter a valid email address",err_pass:"Password must be at least 6 characters",err_name:"Enter your name",err_req:"This field is required",err_login:"Incorrect credentials",err_exists:"This email is already registered",
+backend_off:"Your message could not be sent — please try again.",backend_off_hint:"The backend is connected, but sending failed. Check your connection and try again, or contact us directly.",privacy_consent:"I agree to my data being processed under the privacy policy.",privacy_notice:"Your data is stored in the secure Supabase database. Read the privacy policy.",skip_link:"Skip to content",priv_retention_t:"Data retention",priv_retention_d:"We keep your data until you ask us to delete it; no fixed retention period is set yet. You can request deletion via the contact form.",priv_rights_t:"Your rights",priv_rights_d:"You can request access to, correction of, or deletion of your data via the contact form, and we will reply to your request. Submitting a form means you consent to the data you provide being processed under this policy.",
+err_email:"Enter a valid email address",err_pass:"Password must be at least 6 characters",err_name:"Enter your name",err_req:"This field is required",err_login:"Incorrect credentials",err_exists:"This email is already registered",svc_neutral:"NEXORA service",local_only:"Stored in this browser only — not yet in the database",agent_owner_err:"Sign in as the owner to use agent replies.",err_too_long:"Text is too long — please shorten it and try again",err_validation:"Please check the fields and try again.",audit_db:"Database audit log",audit_local:"Local audit log",
 welcome:"Welcome",logout_ok:"Logged out",
 pt:{dash:"Overview",newreq:"New project request",myreq:"My requests & quotations",inv:"Invoices",prog:"Project progress",deliv:"Deliverables",tickets:"Support tickets",settings:"Account settings"},
-req_t:"New project request",req_desc:"Choose a service and describe your needs. The team will prepare a quotation for review.",budget:"Estimated budget (USD)",deadline:"Desired deadline",desc:"Describe your needs",submit:"Submit request",req_ok:"Request submitted. A quotation is being prepared.",
+req_t:"New project request",req_desc:"Choose a service and describe your needs. The team will review your request and reply.",budget:"Estimated budget (USD)",deadline:"Desired deadline",desc:"Describe your needs",submit:"Submit request",req_ok:"Request received. We will review it and reply.",
 status:{pending:"Under review",quoted:"Quotation sent",approved:"Approved",inprogress:"In progress",delivered:"Delivered",paid:"Paid",unpaid:"Awaiting payment",open:"Open",closed:"Closed",active:"Active",paused:"Paused"},
 amount:"Amount",date:"Date",title:"Title",actions:"Actions",search:"Search…",filter_all:"All",no_data:"No data yet.",view:"View",
 ticket_new:"New ticket",ticket_subj:"Subject",ticket_msg:"Describe your issue or request",ticket_ok:"Ticket created",
@@ -595,8 +639,9 @@ async function backendSendContact(d){
   const client = sb(); if(!client) return {ok:false,reason:"db_error"};
   const { error } = await client.from("leads").insert({
     source: "website form",
-    full_name: d.name, email: d.email, company_name: d.company || null,
-    service_interest: d.service || null, message: d.msg, language: LANG
+    full_name: (d.name||"").trim(), email: (d.email||"").trim().toLowerCase(),
+    company_name: (d.company||"").trim() || null,
+    service_interest: d.service || null, message: (d.msg||"").trim(), language: LANG
   });
   return error ? {ok:false,reason:"db_error"} : {ok:true};
 }
@@ -605,12 +650,15 @@ async function backendSendRequest(d){
   const cid = await myCustomerId();
   if(!cid) return {ok:false,reason:"not_signed_in"};
   // NOTE: the projects table has no budget/deadline columns; they are
-  // stored as a header line in the description (honest, visible).
-  const desc = (d.budget ? "Budget: $" + d.budget + ". " : "")
-    + (d.deadline ? "Deadline: " + d.deadline + ". " : "") + d.desc;
+  // stored as a header line in the description (honest, visible). The
+  // "Service: <code>" header keeps the chosen service readable even when
+  // the services table has no row for it yet (service_id stays NULL then).
+  const desc = (d.service ? "Service: " + d.service + ". " : "")
+    + (d.budget ? "Budget: $" + d.budget + ". " : "")
+    + (d.deadline ? "Deadline: " + d.deadline + ". " : "") + (d.desc||"").trim();
   const { error } = await client.from("projects").insert({
     customer_id: cid, service_id: await serviceIdBySlug(d.service),
-    title: d.title, description: desc, status: "requested"
+    title: (d.title||"").trim(), description: desc, status: "requested"
   });
   return error ? {ok:false,reason:"db_error"} : {ok:true};
 }
@@ -619,19 +667,20 @@ async function backendSendTicket(d){
   const cid = await myCustomerId();
   if(!cid) return {ok:false,reason:"not_signed_in"};
   const { error } = await client.from("support_tickets").insert({
-    customer_id: cid, subject: d.subject, message: d.msg,
+    customer_id: cid, subject: (d.subject||"").trim(), message: (d.msg||"").trim(),
     category: "other", priority: "normal", status: "open"
   });
   return error ? {ok:false,reason:"db_error"} : {ok:true};
 }
-/* ============ SUPABASE AUTH — real accounts ============
-   Demo localStorage accounts (DB.users / DB.session) are IGNORED once the
-   backend is configured: me() reads the Supabase session cache (AUTH) instead.
+/* ============ SUPABASE AUTH — real accounts only ============
+   There is NO local/demo auth fallback: me() reads only the Supabase
+   session cache (AUTH). Legacy demo credentials in localStorage are
+   deleted on load (see sanitize below) and can never grant a role.
    The profile row is created on first login if missing (ensureProfile);
    the is_owner flag can only be set from the Supabase dashboard / SQL editor
    — the prevent_owner_escalation trigger blocks API roles from setting it. */
 let AUTH = { user:null, profile:null, ready:false };
-let SB = { services:[], mine:{projects:[],invoices:[],tickets:[],quotations:[]}, all:{customers:[],leads:[],projects:[],invoices:[]} };
+let SB = { services:[], mine:{projects:[],invoices:[],tickets:[],quotations:[]}, all:{customers:[],leads:[],projects:[],invoices:[],audit:[]} };
 const sbStatusMap = {
   requested:"pending", approved:"approved", in_progress:"inprogress", review:"pending",
   delivered:"delivered", completed:"delivered", cancelled:"closed",
@@ -639,7 +688,11 @@ const sbStatusMap = {
 };
 function sbStatus(s){ return sbStatusMap[s] || s; }
 function sbDate(v){ return (v||"").slice(0,10); }
-function svcSlugById(id){ const s = SB.services.find(x=>x.id===id); return s ? s.slug : "automation"; }
+function svcSlugById(id){ if(!id) return null; const s = SB.services.find(x=>x.id===id); return s ? s.slug : null; }
+/* Service code for display: services-table slug first, else the
+   "Service: <code>" description header, else null (neutral label). */
+function svcCodeFromDesc(desc){ const m=String(desc||"").match(/Service:\s*([a-z]+)/); return m ? m[1] : null; }
+function projSvcCode(p){ return svcSlugById(p && p.service_id) || svcCodeFromDesc(p && p.description) || null; }
 async function ensureProfile(user){
   const client = sb(); if(!client) return null;
   let { data } = await client.from("profiles").select("*").eq("id", user.id).maybeSingle();
@@ -661,16 +714,18 @@ async function loadSbData(){
   const svc = await client.from("services").select("id,slug").eq("is_active", true);
   if(!svc.error) SB.services = svc.data || [];
   if(isOwner){
-    const [c,l,p,i] = await Promise.all([
+    const [c,l,p,i,au] = await Promise.all([
       client.from("customers").select("*").order("created_at",{ascending:false}),
       client.from("leads").select("*").order("created_at",{ascending:false}),
       client.from("projects").select("*").order("created_at",{ascending:false}),
-      client.from("invoices").select("*").order("created_at",{ascending:false})
+      client.from("invoices").select("*").order("created_at",{ascending:false}),
+      client.from("audit_logs").select("*").order("created_at",{ascending:false})
     ]);
     if(!c.error) SB.all.customers = c.data || [];
     if(!l.error) SB.all.leads = l.data || [];
     if(!p.error) SB.all.projects = p.data || [];
     if(!i.error) SB.all.invoices = i.data || [];
+    if(!au.error) SB.all.audit = au.data || [];
   } else {
     const cid = await myCustomerId();
     if(!cid) return;
@@ -704,7 +759,7 @@ async function initAuth(){
     else AUTH.ready = true;
     client.auth.onAuthStateChange(async (event, session)=>{
       if(event === "SIGNED_IN" && session && session.user){ await refreshAuth(session.user); render(); }
-      else if(event === "SIGNED_OUT"){ AUTH = {user:null,profile:null,ready:true}; SB = {services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[]}}; render(); }
+      else if(event === "SIGNED_OUT"){ AUTH = {user:null,profile:null,ready:true}; SB = {services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[],audit:[]}}; render(); }
     });
   }catch(e){ AUTH.ready = true; }
   /* No unconditional render here: the initial render() already ran, and a
@@ -715,9 +770,9 @@ async function initAuth(){
 function showBackendOff(L){ const e=document.getElementById("e-backend"); if(e){ e.textContent=L.backend_off+" "+L.backend_off_hint; e.setAttribute("role","alert"); } toast(L.backend_off,true); }
 const DBKEY="nexora_state_v2";
 function seed(){
+  /* Owner-local records only. NO accounts/credentials here — real accounts
+     live only in Supabase Auth. */
   return {
-    users:[], /* No demo accounts. Real accounts are created only in Supabase Auth (see SETUP.md). */
-    session:null,
     requests:[],
     invoices:[],
     projects:[],
@@ -738,24 +793,33 @@ function seed(){
 }
 let DB;
 try{ DB = JSON.parse(localStorage.getItem(DBKEY)) || seed(); }catch(e){ DB = seed(); }
-function save(){ localStorage.setItem(DBKEY, JSON.stringify(DB)); }
+if(!DB || typeof DB!=="object" || Array.isArray(DB)) DB = seed();
+/* Sanitize legacy/hand-edited state: demo credentials must never survive
+   or grant a role. Owner-local records (audit/prices/config/approvals/
+   tasks/finances/agent flags) are kept. */
+delete DB.users; delete DB.session;
+(function(){ const d=seed();
+  for(const k of Object.keys(d)) if(DB[k]===undefined) DB[k]=d[k];
+  DB.agents = Object.assign({}, d.agents, DB.agents||{});
+  DB.finances = Object.assign({}, d.finances, DB.finances||{});
+  DB.config = Object.assign({}, d.config, DB.config||{});
+  DB.prices = Object.assign({}, d.prices, DB.prices||{});
+})();
+function save(){ delete DB.users; delete DB.session; localStorage.setItem(DBKEY, JSON.stringify(DB)); }
 if(!DB.prices) DB.prices={starter:5,business:19,enterprise:0};
 if(DB.prices.starter===490&&DB.prices.business===1190){ DB.prices={starter:5,business:19,enterprise:DB.prices.enterprise||0}; if(DB.config) DB.config.currency="USD"; }
 save();
-/* me(): when the backend is configured, the signed-in user comes from the
-   Supabase session cache (AUTH) — old demo localStorage accounts/sessions
-   are ignored. When the backend is NOT configured, demo localStorage auth
-   applies as a fallback (tests / Supabase bundle failed to load); login
-   and register are real Supabase Auth when the backend is configured. */
+/* me(): ONLY a real Supabase session + profile counts. If the Supabase
+   bundle fails to load, AUTH stays empty and nobody is signed in — there
+   is no local fallback, and hand-edited localStorage grants nothing. */
 const me = () => {
-  if(backendAvailable()){
-    if(!AUTH.user || !AUTH.profile) return null;
-    return { id:AUTH.user.id, name:AUTH.profile.full_name || AUTH.profile.email, email:AUTH.profile.email, role:AUTH.profile.is_owner ? "owner" : "client", company:AUTH.profile.company_name || "" };
-  }
-  return DB.users.find(u=>u.id===DB.session) || null;
+  if(!AUTH.user || !AUTH.profile) return null;
+  return { id:AUTH.user.id, name:AUTH.profile.full_name || AUTH.profile.email, email:AUTH.profile.email, role:AUTH.profile.is_owner ? "owner" : "client", company:AUTH.profile.company_name || "" };
 };
 const uid = p => p + Math.random().toString(36).slice(2,8);
-const svcName = k => ({marketing:t().mkt,web:t().web,automation:t().auto,media:t().media,video:t().video,localai:t().localai}[k]||t().auto);
+const svcName = k => ({marketing:t().mkt,web:t().web,automation:t().auto,media:t().media,video:t().video,localai:t().localai,audit:t().audit,visibility:t().visibility,dialect:t().dialect,discovery:t().discovery,care:t().care}[k]||t().svc_neutral);
+/* Honest label for owner sections still stored only in this browser. */
+const localBadge = () => `<p><span class="badge warn">${t().local_only}</span></p>`;
 const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:NEXORA_CONFIG.currency}).format(Number(n)||0);
 /* ============ ROUTING ============ */
 let view="home", sub="dash", pendingSvc=null;
@@ -871,11 +935,12 @@ function vContact(){
   const L=t();
   return `<section><div class="wrap" style="max-width:640px"><h1>${L.contact_t}</h1><p class="small">${L.contact_s}</p>
   <form id="contactForm" novalidate>
-  <label class="f" for="cName">${L.name}</label><input class="in" id="cName"><div class="err" id="e-cName"></div>
-  <label class="f" for="cEmail">${L.email}</label><input class="in" id="cEmail" type="email"><div class="err" id="e-cEmail"></div>
-  <label class="f" for="cCompany">${L.company}</label><input class="in" id="cCompany">
+  <label class="f" for="cName">${L.name}</label><input class="in" id="cName" maxlength="120" autocomplete="name"><div class="err" id="e-cName"></div>
+  <label class="f" for="cEmail">${L.email}</label><input class="in" id="cEmail" type="email" maxlength="254" autocomplete="email"><div class="err" id="e-cEmail"></div>
+  <label class="f" for="cCompany">${L.company}</label><input class="in" id="cCompany" maxlength="120" autocomplete="organization"><div class="err" id="e-cCompany"></div>
+  <div class="hp-field" aria-hidden="true"><label>Website<input id="cWebsite" name="website" autocomplete="off" tabindex="-1"></label></div>
   <label class="f" for="cSvc">${L.service}</label><select class="in" id="cSvc"><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select>
-  <label class="f" for="cMsg">${L.message}</label><textarea class="in" id="cMsg" rows="4"></textarea><div class="err" id="e-cMsg"></div>
+  <label class="f" for="cMsg">${L.message}</label><textarea class="in" id="cMsg" rows="4" maxlength="4000"></textarea><div class="err" id="e-cMsg"></div>
   <p class="small">${L.privacy_notice}</p>
   <label class="consent"><input type="checkbox" id="cConsent"> <span>${L.privacy_consent}</span></label><div class="err" id="e-cConsent"></div>
   <div class="err" id="e-backend" role="alert"></div>
@@ -910,9 +975,9 @@ function vLogin(){
   const L=t();
   return `<section><div class="wrap" style="max-width:460px"><div class="card"><h1 style="font-size:1.5rem">${L.login_t}</h1>
   <form id="loginForm" novalidate>
-  <label class="f" for="lEmail">${L.email}</label><input class="in" id="lEmail" type="email" autocomplete="email">
+  <label class="f" for="lEmail">${L.email}</label><input class="in" id="lEmail" type="email" maxlength="254" autocomplete="email">
   <label class="f" for="lPass">${L.password}</label><input class="in" id="lPass" type="password" autocomplete="current-password">
-  <div class="err" id="e-login"></div><button class="btn" type="submit" style="width:100%">${L.login_btn}</button></form>
+  <div class="err" id="e-login"></div><div class="err" id="e-backend" role="alert"></div><button class="btn" type="submit" style="width:100%">${L.login_btn}</button></form>
   <p class="mt">${L.no_acc} <a href="#/register" data-go="register">${L.register_t}</a></p>
   </div></div></section>${footerHTML()}`;
 }
@@ -920,13 +985,13 @@ function vRegister(){
   const L=t();
   return `<section><div class="wrap" style="max-width:460px"><div class="card"><h1 style="font-size:1.5rem">${L.register_t}</h1>
   <form id="regForm" novalidate>
-  <label class="f" for="rName">${L.name}</label><input class="in" id="rName"><div class="err" id="e-rName"></div>
-  <label class="f" for="rEmail">${L.email}</label><input class="in" id="rEmail" type="email"><div class="err" id="e-rEmail"></div>
-  <label class="f" for="rCompany">${L.company}</label><input class="in" id="rCompany">
+  <label class="f" for="rName">${L.name}</label><input class="in" id="rName" maxlength="120" autocomplete="name"><div class="err" id="e-rName"></div>
+  <label class="f" for="rEmail">${L.email}</label><input class="in" id="rEmail" type="email" maxlength="254" autocomplete="email"><div class="err" id="e-rEmail"></div>
+  <label class="f" for="rCompany">${L.company}</label><input class="in" id="rCompany" maxlength="120" autocomplete="organization"><div class="err" id="e-rCompany"></div>
   <label class="f" for="rPass">${L.password}</label><input class="in" id="rPass" type="password"><div class="err" id="e-rPass"></div>
   <p class="small">${L.privacy_notice}</p>
   <label class="consent"><input type="checkbox" id="rConsent"> <span>${L.privacy_consent}</span></label><div class="err" id="e-rConsent"></div>
-  <div class="notice mt" id="regMsg" hidden></div>
+  <div class="err" id="e-backend" role="alert"></div><div class="notice mt" id="regMsg" hidden></div>
   <button class="btn" type="submit" style="width:100%">${L.register_t}</button></form>
   <p class="mt">${L.have_acc} <a href="#/login" data-go="login">${L.login_t}</a></p>
   </div></div></section>${footerHTML()}`;
@@ -941,16 +1006,11 @@ function sideBar(items, title){
 function vPortal(){
   const u=me(); if(!u||u.role!=="client"){ return vLogin(); }
   const L=t(), P=L.pt;
-  /* Portal data: from Supabase when wired, else from the (empty) demo store. */
-  let myReq, myInv, myProj, myTick;
-  if(backendAvailable()){
-    myReq = SB.mine.projects.filter(p=>p.status==="requested").map(p=>({title:p.title, service:svcSlugById(p.service_id), amount:null, date:sbDate(p.created_at), status:sbStatus(p.status)}));
-    myInv = SB.mine.invoices.map(i=>({id:i.reference, title:i.reference, amount:(i.amount_minor||0)/100, date:sbDate(i.issued_at||i.created_at), status:sbStatus(i.status)}));
-    myProj = SB.mine.projects.map(p=>({name:p.title, service:svcSlugById(p.service_id), progress:p.progress||0}));
-    myTick = SB.mine.tickets.map(x=>({subject:x.subject, date:sbDate(x.created_at), status:sbStatus(x.status)}));
-  } else {
-    myReq=DB.requests.filter(r=>r.userId===u.id); myInv=DB.invoices.filter(i=>i.userId===u.id); myProj=DB.projects.filter(p=>p.userId===u.id); myTick=DB.tickets.filter(x=>x.userId===u.id);
-  }
+  /* Portal data comes only from Supabase (SB cache); no local fallback. */
+  const myReq = SB.mine.projects.filter(p=>p.status==="requested").map(p=>({title:p.title, service:projSvcCode(p), amount:null, date:sbDate(p.created_at), status:sbStatus(p.status)}));
+  const myInv = SB.mine.invoices.map(i=>({id:i.reference, title:i.reference, amount:(i.amount_minor||0)/100, date:sbDate(i.issued_at||i.created_at), status:sbStatus(i.status)}));
+  const myProj = SB.mine.projects.map(p=>({name:p.title, service:projSvcCode(p), progress:p.progress||0}));
+  const myTick = SB.mine.tickets.map(x=>({subject:x.subject, date:sbDate(x.created_at), status:sbStatus(x.status)}));
   let body="";
   if(sub==="dash"){
     body=`<h2>${L.welcome}, ${esc(u.name)}</h2>
@@ -959,8 +1019,8 @@ function vPortal(){
   } else if(sub==="newreq"){
     body=`<h2>${L.req_t}</h2><p class="small">${L.req_desc}</p><form id="reqForm" novalidate style="max-width:560px">
     <label class="f" for="qSvc">${L.service}</label><select class="in" id="qSvc"><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select>
-    <label class="f" for="qTitle">${L.title}</label><input class="in" id="qTitle"><div class="err" id="e-qTitle"></div>
-    <label class="f" for="qDesc">${L.desc}</label><textarea class="in" id="qDesc" rows="4"></textarea><div class="err" id="e-qDesc"></div>
+    <label class="f" for="qTitle">${L.title}</label><input class="in" id="qTitle" maxlength="160"><div class="err" id="e-qTitle"></div>
+    <label class="f" for="qDesc">${L.desc}</label><textarea class="in" id="qDesc" rows="4" maxlength="4000"></textarea><div class="err" id="e-qDesc"></div>
     <label class="f" for="qBudget">${L.budget}</label><input class="in" id="qBudget" type="number" min="0">
     <label class="f" for="qDeadline">${L.deadline}</label><input class="in" id="qDeadline" type="date">
     <div class="err" id="e-backend" role="alert"></div>
@@ -975,15 +1035,15 @@ function vPortal(){
     body=`<h2>${P.deliv}</h2><p class="small">${L.no_data}</p>`;
   } else if(sub==="tickets"){
     body=`<h2>${P.tickets}</h2><form id="ticketForm" novalidate style="max-width:560px" class="mb">
-    <label class="f" for="tkSubj">${L.ticket_subj}</label><input class="in" id="tkSubj"><div class="err" id="e-tkSubj"></div>
-    <label class="f" for="tkMsg">${L.ticket_msg}</label><textarea class="in" id="tkMsg" rows="3"></textarea><div class="err" id="e-tkMsg"></div>
+    <label class="f" for="tkSubj">${L.ticket_subj}</label><input class="in" id="tkSubj" maxlength="160"><div class="err" id="e-tkSubj"></div>
+    <label class="f" for="tkMsg">${L.ticket_msg}</label><textarea class="in" id="tkMsg" rows="3" maxlength="4000"></textarea><div class="err" id="e-tkMsg"></div>
     <div class="err" id="e-backend" role="alert"></div>
     <button class="btn mt" type="submit">${L.ticket_new}</button></form>
     ${myTick.length?`<div class="tblwrap"><table><tr><th>${L.ticket_subj}</th><th>${L.date}</th><th>Status</th></tr>${myTick.map(x=>`<tr><td>${esc(x.subject)}</td><td>${x.date}</td><td><span class="badge ${x.status==='open'?'warn':'ok'}">${x.status==='open'?L.status.open:L.status.closed}</span></td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}`;
   } else if(sub==="settings"){
     body=`<h2>${P.settings}</h2><p class="small">${L.settings_s}</p><form id="settingsForm" style="max-width:480px">
-    <label class="f" for="sName">${L.name}</label><input class="in" id="sName" value="${esc(u.name)}">
-    <label class="f" for="sCompany">${L.company}</label><input class="in" id="sCompany" value="${esc(u.company||"")}">
+    <label class="f" for="sName">${L.name}</label><input class="in" id="sName" maxlength="120" value="${esc(u.name)}"><div class="err" id="e-sName"></div>
+    <label class="f" for="sCompany">${L.company}</label><input class="in" id="sCompany" maxlength="120" value="${esc(u.company||"")}"><div class="err" id="e-sCompany"></div>
     <label class="f" for="sEmail">${L.email}</label><input class="in" id="sEmail" value="${esc(u.email)}" disabled>
     <button class="btn mt" type="submit">${L.save}</button></form>`;
   }
@@ -992,13 +1052,13 @@ function vPortal(){
 /* ============ OWNER DASHBOARD ============ */
 function barChart(){
   const F=DB.finances;
-  if(!F.rev.length) return `<div class="card flat"><h3>${t().chart_rev}</h3><p class="small">${t().no_data}</p></div>`;
+  if(!F.rev.length) return `<div class="card flat"><h3>${t().chart_rev}</h3>${localBadge()}<p class="small">${t().no_data}</p></div>`;
   const max=Math.max(...F.rev,...F.exp), W=560,H=210,bw=26,gap=14,base=180;
   let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:640px" role="img" aria-label="chart">`;
   F.months.forEach((m,i)=>{ const x=30+i*(bw*2+gap+8), rh=F.rev[i]/max*150, eh=F.exp[i]/max*150;
     s+=`<rect x="${x}" y="${base-rh}" width="${bw}" height="${rh}" rx="4" fill="#0aa7c2"/><rect x="${x+bw+3}" y="${base-eh}" width="${bw}" height="${eh}" rx="4" fill="#5a6b84"/><text x="${x+bw}" y="${base+18}" text-anchor="middle" font-size="11" fill="currentColor">${m}</text>`; });
   s+=`<line x1="20" y1="${base}" x2="${W-10}" y2="${base}" stroke="currentColor" opacity=".3"/></svg>`;
-  return `<div class="card flat"><h3>${t().chart_rev}</h3>${s}<p class="small"><span style="color:#0aa7c2">■</span> ${t().rev} &nbsp; <span style="color:#5a6b84">■</span> ${t().exp}</p></div>`;
+  return `<div class="card flat"><h3>${t().chart_rev}</h3>${localBadge()}${s}<p class="small"><span style="color:#0aa7c2">■</span> ${t().rev} &nbsp; <span style="color:#5a6b84">■</span> ${t().exp}</p></div>`;
 }
 function searchBox(id){ return `<input class="in" id="${id}" placeholder="${t().search}" style="max-width:280px">`; }
 function vOwner(){
@@ -1006,13 +1066,13 @@ function vOwner(){
   const L=t(), O=L.own, F=DB.finances;
   const totRev=F.rev.reduce((a,b)=>a+b,0), totExp=F.exp.reduce((a,b)=>a+b,0);
   const pendAppr=DB.approvals.filter(a=>a.status==="pending").length;
-  /* Owner lists: from Supabase when wired, else from the (empty) demo store.
-     Finances, tasks, approvals and audit stay demo until wired one by one. */
-  const isSb = backendAvailable();
-  const ownCust = isSb ? SB.all.customers.map(c=>({name:c.contact_name, email:c.email, projects:SB.all.projects.filter(p=>p.customer_id===c.id).length, spent:SB.all.invoices.filter(i=>i.customer_id===c.id && i.status==="paid").reduce((a,i)=>a+(i.amount_minor||0)/100,0)})) : DB.customers;
-  const ownLeads = isSb ? SB.all.leads.map(l=>({name:l.full_name, source:l.source, service:l.service_interest, status:l.status, date:sbDate(l.created_at)})) : DB.leads;
-  const ownProj = isSb ? SB.all.projects.map(p=>({name:p.title, service:svcSlugById(p.service_id), progress:p.progress||0})) : DB.projects;
-  const ownInv = isSb ? SB.all.invoices.map(i=>({id:i.reference, title:i.reference, amount:(i.amount_minor||0)/100, status:sbStatus(i.status)})) : DB.invoices;
+  /* Owner lists come only from Supabase. Finances chart/expenses, tasks,
+     usage, approvals and the local audit log are still browser-local and
+     are labelled as such wherever they render. */
+  const ownCust = SB.all.customers.map(c=>({name:c.contact_name, email:c.email, projects:SB.all.projects.filter(p=>p.customer_id===c.id).length, spent:SB.all.invoices.filter(i=>i.customer_id===c.id && i.status==="paid").reduce((a,i)=>a+(i.amount_minor||0)/100,0)}));
+  const ownLeads = SB.all.leads.map(l=>({name:l.full_name, source:l.source, service:l.service_interest, status:l.status, date:sbDate(l.created_at)}));
+  const ownProj = SB.all.projects.map(p=>({name:p.title, service:projSvcCode(p), progress:p.progress||0}));
+  const ownInv = SB.all.invoices.map(i=>({id:i.reference, title:i.reference, amount:(i.amount_minor||0)/100, status:sbStatus(i.status)}));
   let body="";
   if(sub==="dash"){
     const hasFin=F.rev.length>0;
@@ -1022,7 +1082,7 @@ function vOwner(){
     <div class="mt">${barChart()}</div>
     <h3 class="mt">${L.queue} (${pendAppr})</h3>${approvalList()}`;
   } else if(sub==="fin"){
-    body=`<h2>${O.fin}</h2>${barChart()}
+    body=`<h2>${O.fin}</h2>${localBadge()}${barChart()}
     <h3 class="mt">${L.exp}</h3>${F.expenses.length?`<div class="tblwrap"><table><tr><th>${L.title}</th><th>${L.amount}</th><th>${L.date}</th></tr>${F.expenses.map(e=>`<tr><td>${esc(e[0])}</td><td>${money(e[1])}</td><td>${e[2]}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}
     <h3 class="mt">${L.pt.inv}</h3>${ownInv.length?`<div class="tblwrap"><table><tr><th>ID</th><th>${L.title}</th><th>${L.amount}</th><th>Status</th></tr>${ownInv.map(i=>`<tr><td>${i.id}</td><td>${esc(i.title)}</td><td>${money(i.amount)}</td><td><span class="badge ${i.status==='paid'?'ok':'warn'}">${i.status==='paid'?L.status.paid:L.status.unpaid}</span></td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}
     `;
@@ -1034,11 +1094,13 @@ function vOwner(){
   } else if(sub==="proj"){
     body=`<h2>${O.proj}</h2>${ownProj.length?ownProj.map(p=>`<div class="card flat mb"><div class="flex" style="justify-content:space-between"><strong>${esc(p.name)}</strong><span class="badge">${svcName(p.service)}</span><span>${p.progress}%</span></div><div class="bar mt" role="progressbar" aria-valuenow="${p.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(p.name)}"><i style="width:${p.progress}%"></i></div></div>`).join(""):`<p class="small">${L.no_data}</p>`}`;
   } else if(sub==="tasks"){
-    body=`<h2>${O.tasks}</h2>${DB.tasks.length?`<div class="tblwrap"><table><tr><th>${L.title}</th><th>Agent</th><th>${L.priority}</th><th>Status</th><th>${L.actions}</th></tr>${DB.tasks.map(k=>`<tr><td>${esc(k.title)}</td><td>${L.agent_names[k.agent]||k.agent}</td><td>${k.priority}</td><td><span class="badge ${k.status==='done'?'ok':'warn'}">${k.status}</span></td><td>${k.status!=="done"?`<button class="btn sm" data-task-done="${k.id}">✓</button>`:''}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}`;
+    body=`<h2>${O.tasks}</h2>${localBadge()}${DB.tasks.length?`<div class="tblwrap"><table><tr><th>${L.title}</th><th>Agent</th><th>${L.priority}</th><th>Status</th><th>${L.actions}</th></tr>${DB.tasks.map(k=>`<tr><td>${esc(k.title)}</td><td>${L.agent_names[k.agent]||k.agent}</td><td>${k.priority}</td><td><span class="badge ${k.status==='done'?'ok':'warn'}">${k.status}</span></td><td>${k.status!=="done"?`<button class="btn sm" data-task-done="${k.id}">✓</button>`:''}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}`;
   } else if(sub==="usage"){
-    body=`<h2>${O.usage}</h2>${DB.usage.length?`<div class="grid g2">${DB.usage.map(([l,v])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")}</div>`:`<p class="small">${L.no_data}</p>`}<div class="mt">${barChart()}</div>`;
+    body=`<h2>${O.usage}</h2>${localBadge()}${DB.usage.length?`<div class="grid g2">${DB.usage.map(([l,v])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")}</div>`:`<p class="small">${L.no_data}</p>`}<div class="mt">${barChart()}</div>`;
   } else if(sub==="audit"){
-    body=`<h2>${O.audit}</h2>${DB.audit.length?`<div class="flex mb">${searchBox("flt")}</div><div class="tblwrap"><table><tr><th>${L.date}</th><th>Actor</th><th>Action</th></tr>${DB.audit.map(a=>`<tr data-row="${esc((a[1]+" "+a[2]).toLowerCase())}"><td>${a[0]}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}`;
+    const dbAudit = SB.all.audit||[];
+    body=`<h2>${O.audit}</h2><h3>${L.audit_db}</h3>${dbAudit.length?`<div class="flex mb">${searchBox("flt")}</div><div class="tblwrap"><table><tr><th>${L.date}</th><th>Actor</th><th>Action</th><th>Entity</th></tr>${dbAudit.map(a=>`<tr data-row="${esc(((a.actor_type||"")+" "+(a.action||"")).toLowerCase())}"><td>${esc(String(a.created_at||"").slice(0,16).replace("T"," "))}</td><td>${esc(a.actor_type||"")}</td><td>${esc(a.action||"")}</td><td>${esc([a.entity_type,a.entity_id].filter(Boolean).join(" / "))}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}
+    <h3 class="mt">${L.audit_local}</h3>${localBadge()}${DB.audit.length?`<div class="tblwrap"><table><tr><th>${L.date}</th><th>Actor</th><th>Action</th></tr>${DB.audit.map(a=>`<tr data-row="${esc((a[1]+" "+a[2]).toLowerCase())}"><td>${a[0]}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}`;
   } else if(sub==="approvals"){
     body=`<h2>${O.approvals}</h2>${approvalList()}`;
   }
@@ -1047,8 +1109,8 @@ function vOwner(){
 function approvalList(){
   const L=t();
   const list=DB.approvals.filter(a=>a.status==="pending");
-  if(!list.length) return `<p class="small">${L.no_data}</p>`;
-  return list.map(a=>`<div class="card flat mb"><div class="flex" style="justify-content:space-between"><div><strong>${esc(a.title)}</strong><br><span class="small">${L.agent_names[a.agent]||a.agent} — ${a.date}</span></div>
+  if(!list.length) return `${localBadge()}<p class="small">${L.no_data}</p>`;
+  return localBadge()+list.map(a=>`<div class="card flat mb"><div class="flex" style="justify-content:space-between"><div><strong>${esc(a.title)}</strong><br><span class="small">${L.agent_names[a.agent]||a.agent} — ${a.date}</span></div>
   <div class="flex"><button class="btn sm" data-approve="${a.id}">${L.approve}</button><button class="btn sm danger" data-reject="${a.id}">${L.reject}</button></div></div></div>`).join("");
 }
 /* ============ AGENT CENTER ============ */
@@ -1096,7 +1158,7 @@ function vAdmin(){
   } else if(sub==="catalog"){
     body=`<h2>${A.catalog}</h2>${svcCards()}`;
   } else if(sub==="pricing"){
-    body=`<h2>${A.pricing}</h2><form id="priceForm" style="max-width:420px">
+    body=`<h2>${A.pricing}</h2>${localBadge()}<form id="priceForm" style="max-width:420px">
     <label class="f" for="pr1">${L.plan1} (USD)</label><input class="in" id="pr1" type="number" min="0" value="${DB.prices.starter}">
     <label class="f" for="pr2">${L.plan2} (USD)</label><input class="in" id="pr2" type="number" min="0" value="${DB.prices.business}">
     <label class="f" for="pr3">${L.plan3} (USD, 0 = ${L.custom})</label><input class="in" id="pr3" type="number" min="0" value="${DB.prices.enterprise}">
@@ -1104,7 +1166,7 @@ function vAdmin(){
   } else if(sub==="trans"){
     body=`<h2>${A.trans}</h2><p class="small">AR / FR / EN</p><div class="tblwrap"><table><tr><th>Key</th><th>AR</th><th>FR</th><th>EN</th></tr>${[["hero_t","hero_t"],["svc_t","svc_t"],["pricing_t","pricing_t"],["contact_t","contact_t"],["faq_t","faq_t"]].map(([k])=>`<tr><td>${k}</td><td>${I18N.ar[k]}</td><td>${I18N.fr[k]}</td><td>${I18N.en[k]}</td></tr>`).join("")}</table></div>`;
   } else if(sub==="config"){
-    body=`<h2>${A.config}</h2><form id="cfgForm" style="max-width:420px">
+    body=`<h2>${A.config}</h2>${localBadge()}<form id="cfgForm" style="max-width:420px">
     <label class="f" for="cfgCompany">Company</label><input class="in" id="cfgCompany" value="${esc(DB.config.company)}">
     <label class="f" for="cfgEmail">${L.email}</label><input class="in" id="cfgEmail" value="${esc(DB.config.email)}">
     <button class="btn mt" type="submit">${L.save_cfg}</button></form>
@@ -1118,19 +1180,34 @@ function vAdmin(){
 /* ============ EVENTS & ACTIONS ============ */
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||"");
 function setErr(id,msg){ const e=document.getElementById(id); if(e) e.textContent=msg||""; const inp=document.getElementById(id.replace(/^e-/,"")); if(inp){ if(msg){ inp.setAttribute("aria-invalid","true"); inp.setAttribute("aria-describedby",id); } else { inp.removeAttribute("aria-invalid"); inp.removeAttribute("aria-describedby"); } } }
-function auditLog(actor,action){ DB.audit.unshift([new Date().toISOString().slice(0,16).replace("T"," "),actor,action]); }
+/* Audit: always a local entry; when the owner is signed in, also insert
+   into audit_logs (fire-and-forget — the insert policy may not be applied
+   yet, and a failure must never break the UI). */
+function auditLog(actor,action,entityType,entityId){
+  DB.audit.unshift([new Date().toISOString().slice(0,16).replace("T"," "),actor,action]);
+  try{
+    if(backendAvailable() && AUTH.user && AUTH.profile && AUTH.profile.is_owner){
+      const client=sb();
+      if(client) Promise.resolve(client.from("audit_logs").insert({
+        actor_id:AUTH.profile.id, actor_type:"user", action:action,
+        entity_type:entityType||null, entity_id:entityId||null,
+        details:{actor:actor}
+      })).catch(()=>{});
+    }
+  }catch(e){}
+}
 function bind(root){
   root.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",e=>{ e.preventDefault(); if(el.dataset.svc) pendingSvc=el.dataset.svc; go(el.dataset.go); }));
   root.querySelectorAll("[data-sub]").forEach(el=>el.addEventListener("click",()=>{ go(view,el.dataset.sub); }));
-  root.querySelectorAll("[data-act='logout']").forEach(el=>el.addEventListener("click",async ()=>{ if(backendAvailable()){ const client=sb(); if(client){ try{ await client.auth.signOut(); }catch(e){} } AUTH={user:null,profile:null,ready:true}; SB={services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[]}}; } else { DB.session=null; save(); } toast(t().logout_ok); go("home"); }));
+  root.querySelectorAll("[data-act='logout']").forEach(el=>el.addEventListener("click",async ()=>{ const client=sb(); if(client){ try{ await client.auth.signOut(); }catch(e){} } AUTH={user:null,profile:null,ready:true}; SB={services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[],audit:[]}}; toast(t().logout_ok); go("home"); }));
   root.querySelectorAll("[data-approve],[data-reject]").forEach(el=>el.addEventListener("click",()=>{
     const id=el.dataset.approve||el.dataset.reject, ap=DB.approvals.find(a=>a.id===id); if(!ap) return;
     ap.status = el.dataset.approve ? "approved" : "rejected";
-    auditLog("Owner",(ap.status==="approved"?"Approved: ":"Rejected: ")+ap.title);
+    auditLog("Owner",(ap.status==="approved"?"Approved: ":"Rejected: ")+ap.title,"approval_request",ap.id);
     save(); toast(ap.status==="approved"?t().approved_ok:t().rejected_ok); render();
   }));
   root.querySelectorAll("[data-agent-toggle]").forEach(el=>el.addEventListener("click",()=>{
-    const k=el.dataset.agentToggle; DB.agents[k].on=!DB.agents[k].on; auditLog("Owner","Agent "+k+" "+(DB.agents[k].on?"activated":"paused")); save(); render();
+    const k=el.dataset.agentToggle; DB.agents[k].on=!DB.agents[k].on; auditLog("Owner","Agent "+k+" "+(DB.agents[k].on?"activated":"paused"),"agent",k); save(); render();
   }));
   root.querySelectorAll("[data-agent-send]").forEach(el=>el.addEventListener("click",async ()=>{
     const k=el.dataset.agentSend, L=t();
@@ -1138,20 +1215,28 @@ function bind(root){
     const msg=(ta?ta.value:"").trim(); if(!msg||el.disabled) return;
     const time=new Date().toISOString().slice(0,16).replace("T"," ");
     if(st) st.textContent=L.agent_thinking;
-    let reply="";
+    let reply="", authErr=false;
     try{
-      /* Live agent chat: POST to the NEXORA server endpoint (Vercel).
-         The Gemini key stays server-side; the frontend sends only the
-         agent name + message. Finance's no-transfer rule is enforced
-         server-side in the agent prompt. */
+      /* Live agent chat: POST to the NEXORA server endpoint (Vercel) with
+         the owner's Supabase session token; the server verifies the owner
+         role. The Gemini key stays server-side. Finance's no-transfer
+         rule is enforced server-side in the agent prompt. */
+      let token="";
+      try{ const client=sb(); if(client){ const {data}=await client.auth.getSession(); token=(data&&data.session&&data.session.access_token)||""; } }catch(e){}
+      const headers={"Content-Type":"application/json"};
+      if(token) headers["Authorization"]="Bearer "+token;
       const r=await fetch(NEXORA_CONFIG.backend.geminiEndpoint,{
-        method:"POST",headers:{"Content-Type":"application/json"},
+        method:"POST",headers:headers,
         body:JSON.stringify({agent:k,message:msg,language:LANG})
       });
-      const d=await r.json();
-      reply=(r.ok && d && typeof d.reply==="string" && d.reply.trim()) ? d.reply.trim() : "";
+      if(r.status===401||r.status===403) authErr=true;
+      else{
+        const d=await r.json().catch(()=>null);
+        reply=(r.ok && d && typeof d.reply==="string" && d.reply.trim()) ? d.reply.trim() : "";
+      }
     }catch(e){ reply=""; }
-    agentChat[k]={q:msg,a:reply||L.agent_err,time:time};
+    agentChat[k]=authErr ? {q:msg,a:"",error:L.agent_owner_err,time:time}
+                         : {q:msg,a:reply||L.agent_err,time:time};
     if(box) box.innerHTML=agentReplyHTML(k);
     if(st) st.textContent="";
   }));
@@ -1166,55 +1251,76 @@ function bind(root){
   /* Forms */
   const cf=root.querySelector("#contactForm");
   if(cf) cf.addEventListener("submit",async e=>{ e.preventDefault(); const L=t(); let ok=true;
-    if(!document.getElementById("cName").value.trim()){ setErr("e-cName",L.err_name); ok=false; } else setErr("e-cName","");
-    if(!emailOk(document.getElementById("cEmail").value)){ setErr("e-cEmail",L.err_email); ok=false; } else setErr("e-cEmail","");
-    if(!document.getElementById("cMsg").value.trim()){ setErr("e-cMsg",L.err_req); ok=false; } else setErr("e-cMsg","");
+    const nm=document.getElementById("cName").value.trim(),
+          em=document.getElementById("cEmail").value.trim().toLowerCase(),
+          co=document.getElementById("cCompany").value.trim(),
+          svc=document.getElementById("cSvc").value,
+          msg=document.getElementById("cMsg").value.trim(),
+          hp=(document.getElementById("cWebsite")||{}).value||"";
+    /* Honeypot filled = bot: silent drop, normal success toast, no insert. */
+    if(hp.trim()){ toast(L.sent_ok); cf.reset(); return; }
+    if(!nm){ setErr("e-cName",L.err_name); ok=false; } else if(nm.length>120){ setErr("e-cName",L.err_too_long); ok=false; } else setErr("e-cName","");
+    if(em.length>254){ setErr("e-cEmail",L.err_too_long); ok=false; } else if(!emailOk(em)){ setErr("e-cEmail",L.err_email); ok=false; } else setErr("e-cEmail","");
+    if(co.length>120){ setErr("e-cCompany",L.err_too_long); ok=false; } else setErr("e-cCompany","");
+    if(!msg){ setErr("e-cMsg",L.err_req); ok=false; } else if(msg.length>4000){ setErr("e-cMsg",L.err_too_long); ok=false; } else setErr("e-cMsg","");
     if(!document.getElementById("cConsent").checked){ setErr("e-cConsent",L.err_req); ok=false; } else setErr("e-cConsent","");
     if(!ok) return;
-    /* Backend not connected: do NOT save locally and do NOT claim success. */
-    if(!backendAvailable()){ showBackendOff(L); return; }
-    const res=await backendSendContact({name:document.getElementById("cName").value,email:document.getElementById("cEmail").value,company:document.getElementById("cCompany").value,service:document.getElementById("cSvc").value,msg:document.getElementById("cMsg").value});
-    if(!res.ok){ showBackendOff(L); return; }
-    toast(L.sent_ok); cf.reset(); });
+    /* POST to the server endpoint first (it validates + inserts the lead).
+       Only a 404 (no API in this environment, e.g. a static artifact)
+       falls back to a direct Supabase insert. 4xx = validation error;
+       5xx/network = retry error with data kept — never fall back then,
+       to avoid duplicate leads. Success only after a confirmed write. */
+    let r=null;
+    try{
+      r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({full_name:nm,email:em,company_name:co,service_interest:svc,message:msg,language:LANG,website:hp})});
+    }catch(err){ showBackendOff(L); return; }
+    if(r.ok){ toast(L.sent_ok); cf.reset(); return; }
+    if(r.status===404){
+      if(!backendAvailable()){ showBackendOff(L); return; }
+      const res=await backendSendContact({name:nm,email:em,company:co,service:svc,msg:msg});
+      if(!res.ok){ showBackendOff(L); return; }
+      toast(L.sent_ok); cf.reset(); return;
+    }
+    if(r.status>=400 && r.status<500){
+      const eb=document.getElementById("e-backend");
+      if(eb){ eb.textContent=L.err_validation; eb.setAttribute("role","alert"); }
+      toast(L.err_validation,true); return;
+    }
+    showBackendOff(L); });
   const lf=root.querySelector("#loginForm");
   if(lf) lf.addEventListener("submit",async e=>{ e.preventDefault(); const em=document.getElementById("lEmail").value.trim().toLowerCase(), pw=document.getElementById("lPass").value;
-    if(backendAvailable()){
-      const client=sb(); if(!client){ showBackendOff(t()); return; }
-      const {data,error}=await client.auth.signInWithPassword({email:em,password:pw});
-      if(error || !data.user){ setErr("e-login", /invalid login/i.test(error&&error.message||"") ? t().err_login : t().err_auth); return; }
-      await refreshAuth(data.user); render();
-      const u2=me(); toast(t().welcome+", "+(u2?u2.name.split(" ")[0]:"")); go(u2&&u2.role==="owner"?"owner":"portal");
-      return;
-    }
-    const u=DB.users.find(x=>x.email===em && x.pass===pw);
-    if(!u){ setErr("e-login",t().err_login); return; }
-    DB.session=u.id; save(); toast(t().welcome+", "+u.name); go(u.role==="owner"?"owner":"portal"); });
+    /* No local auth fallback: backend unavailable = honest error. */
+    if(!backendAvailable()){ showBackendOff(t()); return; }
+    const client=sb(); if(!client){ showBackendOff(t()); return; }
+    const {data,error}=await client.auth.signInWithPassword({email:em,password:pw});
+    if(error || !data.user){ setErr("e-login", /invalid login/i.test(error&&error.message||"") ? t().err_login : t().err_auth); return; }
+    await refreshAuth(data.user); render();
+    const u2=me(); toast(t().welcome+", "+(u2?u2.name.split(" ")[0]:"")); go(u2&&u2.role==="owner"?"owner":"portal"); });
   const rf=root.querySelector("#regForm");
   if(rf) rf.addEventListener("submit",async e=>{ e.preventDefault(); const L=t(); let ok=true;
-    const nm=document.getElementById("rName").value.trim(), em=document.getElementById("rEmail").value.trim().toLowerCase(), pw=document.getElementById("rPass").value;
-    if(!nm){ setErr("e-rName",L.err_name); ok=false; } else setErr("e-rName","");
-    if(!emailOk(em)){ setErr("e-rEmail",L.err_email); ok=false; } else if(!backendAvailable() && DB.users.some(x=>x.email===em)){ setErr("e-rEmail",L.err_exists); ok=false; } else setErr("e-rEmail","");
+    const nm=document.getElementById("rName").value.trim(), em=document.getElementById("rEmail").value.trim().toLowerCase(),
+          co=document.getElementById("rCompany").value.trim(), pw=document.getElementById("rPass").value;
+    if(!nm){ setErr("e-rName",L.err_name); ok=false; } else if(nm.length>120){ setErr("e-rName",L.err_too_long); ok=false; } else setErr("e-rName","");
+    if(em.length>254){ setErr("e-rEmail",L.err_too_long); ok=false; } else if(!emailOk(em)){ setErr("e-rEmail",L.err_email); ok=false; } else setErr("e-rEmail","");
+    if(co.length>120){ setErr("e-rCompany",L.err_too_long); ok=false; } else setErr("e-rCompany","");
     if(pw.length<6){ setErr("e-rPass",L.err_pass); ok=false; } else setErr("e-rPass","");
     if(!document.getElementById("rConsent").checked){ setErr("e-rConsent",L.err_req); ok=false; } else setErr("e-rConsent","");
     if(!ok) return;
-    if(backendAvailable()){
-      const client=sb(); if(!client){ showBackendOff(L); return; }
-      const {data,error}=await client.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,company:document.getElementById("rCompany").value.trim()}}});
-      if(error){ setErr("e-rEmail", /already registered|already exists/i.test(error.message||"") ? L.err_exists : L.err_auth); return; }
-      if(data.session && data.user){ await refreshAuth(data.user); render(); toast(L.welcome+", "+nm); go("portal"); }
-      else { const m=document.getElementById("regMsg"); if(m){ m.textContent=L.check_inbox; m.hidden=false; } toast(L.check_inbox); }
-      return;
-    }
-    const u={id:uid("u"),name:nm,email:em,pass:pw,role:"client",company:document.getElementById("rCompany").value.trim()};
-    DB.users.push(u); DB.session=u.id; DB.customers.push({id:uid("c"),name:u.company||nm,email:em,country:"",projects:0,spent:0});
-    auditLog(nm,"Client account registered"); save(); toast(L.welcome+", "+nm); go("portal"); });
+    /* No local auth fallback: backend unavailable = honest error, and no
+       local account is ever created. */
+    if(!backendAvailable()){ showBackendOff(L); return; }
+    const client=sb(); if(!client){ showBackendOff(L); return; }
+    const {data,error}=await client.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,company:co}}});
+    if(error){ setErr("e-rEmail", /already registered|already exists/i.test(error.message||"") ? L.err_exists : L.err_auth); return; }
+    if(data.session && data.user){ await refreshAuth(data.user); render(); toast(L.welcome+", "+nm); go("portal"); }
+    else { const m=document.getElementById("regMsg"); if(m){ m.textContent=L.check_inbox; m.hidden=false; } toast(L.check_inbox); } });
   const qf=root.querySelector("#reqForm");
   if(qf) qf.addEventListener("submit",async e=>{ e.preventDefault(); const L=t(); let ok=true;
     const ti=document.getElementById("qTitle").value.trim(), de=document.getElementById("qDesc").value.trim();
-    if(!ti){ setErr("e-qTitle",L.err_req); ok=false; } else setErr("e-qTitle","");
-    if(!de){ setErr("e-qDesc",L.err_req); ok=false; } else setErr("e-qDesc","");
+    if(!ti){ setErr("e-qTitle",L.err_req); ok=false; } else if(ti.length>160){ setErr("e-qTitle",L.err_too_long); ok=false; } else setErr("e-qTitle","");
+    if(!de){ setErr("e-qDesc",L.err_req); ok=false; } else if(de.length>4000){ setErr("e-qDesc",L.err_too_long); ok=false; } else setErr("e-qDesc","");
     if(!ok) return;
-    /* Backend not connected: do NOT save locally and do NOT claim success. */
     if(!backendAvailable()){ showBackendOff(L); return; }
     const res=await backendSendRequest({service:document.getElementById("qSvc").value,title:ti,desc:de,budget:Number(document.getElementById("qBudget").value||0),deadline:document.getElementById("qDeadline").value});
     if(!res.ok){ showBackendOff(L); return; }
@@ -1222,22 +1328,29 @@ function bind(root){
   const tf=root.querySelector("#ticketForm");
   if(tf) tf.addEventListener("submit",async e=>{ e.preventDefault(); const L=t(); let ok=true;
     const sj=document.getElementById("tkSubj").value.trim(), ms=document.getElementById("tkMsg").value.trim();
-    if(!sj){ setErr("e-tkSubj",L.err_req); ok=false; } else setErr("e-tkSubj","");
-    if(!ms){ setErr("e-tkMsg",L.err_req); ok=false; } else setErr("e-tkMsg","");
+    if(!sj){ setErr("e-tkSubj",L.err_req); ok=false; } else if(sj.length>160){ setErr("e-tkSubj",L.err_too_long); ok=false; } else setErr("e-tkSubj","");
+    if(!ms){ setErr("e-tkMsg",L.err_req); ok=false; } else if(ms.length>4000){ setErr("e-tkMsg",L.err_too_long); ok=false; } else setErr("e-tkMsg","");
     if(!ok) return;
-    /* Backend not connected: do NOT save locally and do NOT claim success. */
     if(!backendAvailable()){ showBackendOff(L); return; }
     const res=await backendSendTicket({subject:sj,msg:ms});
     if(!res.ok){ showBackendOff(L); return; }
     toast(L.ticket_ok); await loadSbData(); render(); });
   const sf=root.querySelector("#settingsForm");
-  if(sf) sf.addEventListener("submit",async e=>{ e.preventDefault(); const u=me(); const nm=document.getElementById("sName").value.trim()||u.name, cp=document.getElementById("sCompany").value.trim();
-    if(backendAvailable()){ const client=sb(); if(client && AUTH.user){ const {error}=await client.from("profiles").update({full_name:nm,company_name:cp||null}).eq("id",AUTH.user.id); if(!error && AUTH.profile){ AUTH.profile.full_name=nm; AUTH.profile.company_name=cp; } } toast(t().saved); render(); return; }
-    u.name=nm; u.company=cp; save(); toast(t().saved); render(); });
+  if(sf) sf.addEventListener("submit",async e=>{ e.preventDefault(); const L=t(), u=me(); let ok=true;
+    const nm=document.getElementById("sName").value.trim()||(u?u.name:""), cp=document.getElementById("sCompany").value.trim();
+    if(nm.length>120){ setErr("e-sName",L.err_too_long); ok=false; } else setErr("e-sName","");
+    if(cp.length>120){ setErr("e-sCompany",L.err_too_long); ok=false; } else setErr("e-sCompany","");
+    if(!ok) return;
+    const client=backendAvailable()?sb():null;
+    if(!client || !AUTH.user){ toast(L.backend_off,true); return; }
+    const {error}=await client.from("profiles").update({full_name:nm,company_name:cp||null}).eq("id",AUTH.user.id);
+    if(error){ toast(L.err_auth,true); return; }
+    if(AUTH.profile){ AUTH.profile.full_name=nm; AUTH.profile.company_name=cp; }
+    toast(L.saved); render(); });
   const pf=root.querySelector("#priceForm");
-  if(pf) pf.addEventListener("submit",e=>{ e.preventDefault(); DB.prices={starter:Number(document.getElementById("pr1").value||0),business:Number(document.getElementById("pr2").value||0),enterprise:Number(document.getElementById("pr3").value||0)}; auditLog("Owner","Pricing updated"); save(); toast(t().saved); render(); });
+  if(pf) pf.addEventListener("submit",e=>{ e.preventDefault(); DB.prices={starter:Number(document.getElementById("pr1").value||0),business:Number(document.getElementById("pr2").value||0),enterprise:Number(document.getElementById("pr3").value||0)}; auditLog("Owner","Pricing updated","pricing",null); save(); toast(t().saved); render(); });
   const cg=root.querySelector("#cfgForm");
-  if(cg) cg.addEventListener("submit",e=>{ e.preventDefault(); DB.config.company=document.getElementById("cfgCompany").value; DB.config.email=document.getElementById("cfgEmail").value; save(); toast(t().saved); });
+  if(cg) cg.addEventListener("submit",e=>{ e.preventDefault(); DB.config.company=document.getElementById("cfgCompany").value.trim(); DB.config.email=document.getElementById("cfgEmail").value.trim(); auditLog("Owner","Config updated","config",null); save(); toast(t().saved); });
 }
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{ LANG=b.dataset.lang; localStorage.setItem("nexora_lang",LANG); render(); }));
 document.getElementById("logoHome").addEventListener("click",e=>{ e.preventDefault(); go("home"); });
