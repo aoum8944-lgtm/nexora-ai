@@ -4,7 +4,7 @@
    static assets at runtime. API calls are never cached. */
 "use strict";
 
-var CACHE = "nexora-pwa-v6";
+var CACHE = "nexora-pwa-v7";
 /* This worker lives at the site root: the page is "index.html", the manifest
    is "manifest.webmanifest", and the icons stay under "assets/". */
 var ASSET = "assets/";
