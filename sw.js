@@ -4,7 +4,7 @@
    static assets at runtime. API calls are never cached. */
 "use strict";
 
-var CACHE = "nexora-pwa-v4";
+var CACHE = "nexora-pwa-v5";
 /* This worker lives at the site root: the page is "index.html", the manifest
    is "manifest.webmanifest", and the icons stay under "assets/". */
 var ASSET = "assets/";
@@ -54,6 +54,10 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin || url.pathname.indexOf("/api/") === 0) {
     return;
   }
+
+  // Large media streams straight from the network: caching range responses
+  // is unreliable and would waste device storage.
+  if (/\.mp4$/i.test(url.pathname)) return;
 
   // Page navigations: network first; offline, serve the cached page if
   // we have it, then the cached app shell, then the offline notice.

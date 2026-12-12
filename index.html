@@ -154,6 +154,10 @@ section .wrap>h2::after{content:"";position:absolute;bottom:0;inset-inline-start
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(10,167,194,.45)}
 .card.flat{box-shadow:var(--shadow)}
 .card.flat:hover{transform:none;box-shadow:var(--shadow)}
+.explainer{max-width:960px;margin:28px auto 0}
+.explainer figure{margin:0}
+.explainer video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#0a1f44;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg)}
+.explainer figcaption{margin-top:12px;color:var(--muted);font-size:.95rem;line-height:1.65;text-align:center}
 .svc-card{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .svc-card::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:var(--grad)}
 .svc-card .btn{margin-top:auto}
@@ -312,6 +316,42 @@ html.standalone body{padding-bottom:env(safe-area-inset-bottom)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+/* ---------- Public services assistant bot ---------- */
+.bot-fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:90;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 18px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:inherit;font-weight:700;font-size:15px;
+  background:linear-gradient(135deg,var(--navy2),var(--blue));box-shadow:var(--shadow-lg)}
+.bot-fab svg{width:20px;height:20px;flex:none}
+.bot-fab:hover{filter:brightness(1.12)}
+.bot-fab:focus-visible,.bot-x:focus-visible,.bot-send:focus-visible,.bot-sug:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.bot-panel{position:fixed;bottom:84px;inset-inline-end:18px;z-index:91;display:flex;flex-direction:column;
+  width:min(360px,calc(100vw - 24px));height:min(520px,calc(100dvh - 110px));
+  background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow:hidden}
+.bot-panel[hidden]{display:none}
+.bot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;color:#fff;
+  background:linear-gradient(135deg,var(--navy2),var(--blue))}
+.bot-head-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bot-head-txt strong{font-size:16px}
+.bot-ai{font-size:12px;opacity:.85}
+.bot-x{flex:none;width:36px;height:36px;border:0;border-radius:10px;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font-size:16px;line-height:1}
+.bot-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bot-msg{max-width:86%;padding:10px 13px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.bot-msg.bot{align-self:flex-start;background:var(--chip);border-end-start-radius:6px}
+.bot-msg.user{align-self:flex-end;background:var(--grad);color:#fff;border-end-end-radius:6px}
+.bot-msg.err{background:#fdecec;color:var(--bad)}
+@media (prefers-color-scheme: dark){.bot-msg.err{background:#3a1420}}
+.bot-sugs{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.bot-sug{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.bot-sug:hover{border-color:var(--blue);color:var(--blue)}
+.bot-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.bot-form input{flex:1;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.bot-form input:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.bot-send{flex:none;padding:11px 16px;border:0;border-radius:12px;cursor:pointer;color:#fff;font:inherit;font-weight:700;background:var(--grad)}
+.bot-send:disabled,.bot-form input:disabled{opacity:.55;cursor:default}
+.bot-note{margin:0;padding:0 14px 10px;font-size:12px;color:var(--mut);line-height:1.5}
+@media (max-width:480px){
+  .bot-fab{bottom:14px;inset-inline-end:14px;padding:11px 15px}
+  .bot-panel{bottom:76px;inset-inline-end:12px}
+}
 </style>
 </head>
 <body>
@@ -347,6 +387,29 @@ html.standalone body{padding-bottom:env(safe-area-inset-bottom)}
 <main id="app" tabindex="-1"></main>
 <div id="toasts" aria-live="polite"></div>
 <div id="modalRoot"></div>
+<!-- Public services assistant bot: answers visitor questions about the
+     services via /api/assistant (absolute Vercel URL so it also works
+     from the muse.ai private preview). Labels come from I18N. -->
+<div id="botRoot">
+  <button id="botFab" class="bot-fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="botPanel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span id="botFabTxt">اسألنا</span>
+  </button>
+  <section id="botPanel" class="bot-panel" role="dialog" aria-modal="false" aria-labelledby="botTitle" hidden>
+    <div class="bot-head">
+      <div class="bot-head-txt"><strong id="botTitle">مساعد NEXORA AI</strong><span class="bot-ai" id="botAiLabel">مساعد ذكاء اصطناعي</span></div>
+      <button id="botClose" class="bot-x" type="button" aria-label="إغلاق المساعد">✕</button>
+    </div>
+    <div id="botMsgs" class="bot-msgs" aria-live="polite"></div>
+    <div id="botSugs" class="bot-sugs"></div>
+    <form id="botForm" class="bot-form">
+      <label class="visually-hidden" for="botInput" id="botInputLabel">اكتب سؤالك…</label>
+      <input id="botInput" type="text" maxlength="1000" autocomplete="off" />
+      <button id="botSend" class="bot-send" type="submit">إرسال</button>
+    </form>
+    <p class="bot-note" id="botNote"></p>
+  </section>
+</div>
 <script>
 "use strict";
 /* ============ I18N ============
@@ -385,6 +448,7 @@ plan1:"المبتدئة",plan2:"الأعمال",plan3:"المؤسسات",per_m:"
 p1f:["خدمة واحدة من اختيارك","محتوى أو موقع أساسي","دعم بالبريد الإلكتروني","تقرير شهري"],p2f:["خدمتان مجتمعتان","أتمتة سير عمل أساسية","دعم ذو أولوية","تقارير أسبوعية","اجتماع مراجعة شهري"],p3f:["كل الخدمات + حلول مخصصة","أتمتة متقدمة ووكلاء مخصصون","مدير حساب مخصص","دعم ذو أولوية","اتفاقية مخصصة عند الطلب"],
 choose:"اختر الخطة",custom:"مخصص",custom_note:"عرض سعر مخصص",
 portfolio_t:"أعمالنا",portfolio_s:"منتجات ومشاريع حقيقية نبنيها ونشغّلها داخل NEXORA AI.",
+video_t:"شاهد: NEXORA AI في دقيقة",video_s:"فيديو توضيحي بالإنجليزية يعرّف بـNEXORA AI وخدماتها الإحدى عشرة ومنتجاتها الحقيقية وخططها التي تبدأ من 5 دولارات شهرياً.",video_label:"فيديو توضيحي بالإنجليزية عن NEXORA AI وخدماتها الإحدى عشرة",
 portfolio_items:[["NEXORA Media Studio","منظومة إنتاج إعلامي بالذكاء الاصطناعي: بحث، تحقق، سكريبتات، تعليق صوتي، فيديو ومونتاج، مع مراجعة وفق قائمة جودة من 100 نقطة.","قيد التطوير"],["NEXORA Local AI Engine v1.0","محرك ذكاء اصطناعي يعمل على هاتف أندرويد دون إنترنت بعد تنزيل النموذج، بمحادثة عربية وفرنسية وإنجليزية.","النسخة الأولى"],["إنتاج فيديوهات قصيرة يومياً","فيديوهات عمودية 9:16 بسكريبت وتعليق صوتي ومونتاج 1080p لتيك توك وفيسبوك ويوتيوب.","إنتاج مستمر"]],
 
 contact_t:"اتصل بنا",contact_s:"أخبرنا عن مشروعك وسنردّ خلال يوم عمل واحد.",
@@ -425,7 +489,13 @@ perms:["إدارة كل شيء","إدارة العملاء","إدارة المش
 roles:["المالك","المدير","المشرف","العميل"],yes:"نعم",no:"لا",
 int_status:"حالة التكاملات",save_cfg:"حفظ الإعدادات",
 
-my_proj:"مشاريعي",recent:"أحدث النشاطات",priority:"الأولوية",type:"النوع"
+my_proj:"مشاريعي",recent:"أحدث النشاطات",priority:"الأولوية",type:"النوع",
+bot_fab:"اسألنا",bot_open:"فتح مساعد NEXORA AI",bot_title:"مساعد NEXORA AI",bot_ai:"مساعد ذكاء اصطناعي",
+bot_greet:"مرحباً! أنا مساعد NEXORA AI. اسألني عن خدماتنا أو الأسعار أو كيفية البدء.",
+bot_sug1:"ما هي خدماتكم؟",bot_sug2:"كم الأسعار؟",bot_sug3:"كيف أبدأ مشروعاً؟",
+bot_ph:"اكتب سؤالك…",bot_send:"إرسال",bot_close:"إغلاق المساعد",bot_thinking:"يكتب…",
+bot_error:"عذراً، تعذّر الاتصال بالمساعد الآن. حاول مرة أخرى أو استعمل نموذج التواصل.",
+bot_note:"إجابات آلية من مساعد ذكاء اصطناعي — لطلب عرض سعر استعمل نموذج التواصل."
 },
 fr:{dir:"ltr",site_title:"NEXORA AI — Entreprise mondiale d'automatisation IA",meta_desc:"NEXORA AI — entreprise mondiale d'IA : marketing, sites web, automatisation, studio de production média, vidéos courtes et moteur IA local hors ligne, plus l'audit de sites, la visibilité dans les réponses IA et le suivi continu.",
 nav:{home:"Accueil",about:"À propos",services:"Services",pricing:"Tarifs",portfolio:"Réalisations",contact:"Contact",faq:"FAQ",arch:"Architecture",start:"Démarrer",login:"Connexion",register:"Créer un compte",logout:"Déconnexion",portal:"Portail client",owner:"Tableau du propriétaire",admin:"Administration",agents:"Centre des agents"},
@@ -457,6 +527,7 @@ plan1:"Starter",plan2:"Business",plan3:"Enterprise",per_m:"/ mois",popular:"Le p
 p1f:["Un service au choix","Contenu ou site de base","Support par e-mail","Rapport mensuel"],p2f:["Deux services combinés","Automatisation de base","Support prioritaire","Rapports hebdomadaires","Réunion mensuelle"],p3f:["Tous les services + sur mesure","Automatisation avancée, agents dédiés","Account manager dédié","Support prioritaire","Contrat de service sur mesure"],
 choose:"Choisir",custom:"Sur mesure",custom_note:"Devis sur mesure",
 portfolio_t:"Nos réalisations",portfolio_s:"Des produits et projets réels que nous construisons et exploitons chez NEXORA AI.",
+video_t:"Regardez : NEXORA AI en une minute",video_s:"Une vidéo explicative en anglais qui présente NEXORA AI, ses onze services, ses produits réels et ses formules dès 5 $ par mois.",video_label:"Vidéo explicative en anglais sur NEXORA AI et ses onze services",
 portfolio_items:[["NEXORA Media Studio","Système de production média par IA : recherche, vérification, scripts, voix off, vidéo et montage, avec revue selon une checklist qualité de 100 points.","En développement"],["NEXORA Local AI Engine v1.0","Moteur IA qui tourne sur un smartphone Android sans internet après téléchargement du modèle, en arabe, français et anglais.","Première version"],["Production quotidienne de vidéos courtes","Vidéos verticales 9:16 avec script, voix off et montage 1080p pour TikTok, Facebook et YouTube.","Production continue"]],
 
 contact_t:"Contactez-nous",contact_s:"Parlez-nous de votre projet ; réponse sous un jour ouvré.",
@@ -497,7 +568,13 @@ perms:["Tout gérer","Gérer les clients","Gérer les projets","Gérer les prix"
 roles:["Propriétaire","Admin","Manager","Client"],yes:"Oui",no:"Non",
 int_status:"État des intégrations",save_cfg:"Enregistrer les réglages",
 
-my_proj:"Mes projets",recent:"Activité récente",priority:"Priorité",type:"Type"
+my_proj:"Mes projets",recent:"Activité récente",priority:"Priorité",type:"Type",
+bot_fab:"Une question ?",bot_open:"Ouvrir l'assistant NEXORA AI",bot_title:"Assistant NEXORA AI",bot_ai:"Assistant IA",
+bot_greet:"Bonjour ! Je suis l'assistant NEXORA AI. Posez-moi vos questions sur nos services, nos tarifs ou comment démarrer.",
+bot_sug1:"Quels sont vos services ?",bot_sug2:"Quels sont vos tarifs ?",bot_sug3:"Comment démarrer un projet ?",
+bot_ph:"Écrivez votre question…",bot_send:"Envoyer",bot_close:"Fermer l'assistant",bot_thinking:"Écrit…",
+bot_error:"Désolé, l'assistant est injoignable pour le moment. Réessayez ou utilisez le formulaire de contact.",
+bot_note:"Réponses automatiques d'un assistant IA — pour un devis, utilisez le formulaire de contact."
 },
 en:{dir:"ltr",site_title:"NEXORA AI — Global AI Automation Company",meta_desc:"NEXORA AI — a global AI company: marketing, websites, automation, an AI media studio, short-form video, and an offline local AI engine, plus website audits, AI-answer visibility and ongoing care.",
 nav:{home:"Home",about:"About",services:"Services",pricing:"Pricing",portfolio:"Portfolio",contact:"Contact",faq:"FAQ",arch:"Architecture",start:"Get started",login:"Log in",register:"Register",logout:"Log out",portal:"Client portal",owner:"Owner dashboard",admin:"Admin",agents:"Agent center"},
@@ -529,6 +606,7 @@ plan1:"Starter",plan2:"Business",plan3:"Enterprise",per_m:"/ month",popular:"Mos
 p1f:["One service of your choice","Basic content or website","Email support","Monthly report"],p2f:["Two combined services","Basic workflow automation","Priority support","Weekly reports","Monthly review meeting"],p3f:["All services + custom work","Advanced automation, dedicated agents","Dedicated account manager","Priority support","Custom service agreement on request"],
 choose:"Choose plan",custom:"Custom",custom_note:"Custom quotation",
 portfolio_t:"Our work",portfolio_s:"Real products and projects we build and run inside NEXORA AI.",
+video_t:"Watch: NEXORA AI in one minute",video_s:"An English explainer introducing NEXORA AI, its eleven services, real products, and plans starting at $5/month.",video_label:"English explainer video about NEXORA AI and its eleven services",
 portfolio_items:[["NEXORA Media Studio","An AI media-production system: research, fact-checking, scripts, voiceover, video and montage, with review against a 100-point quality checklist.","In development"],["NEXORA Local AI Engine v1.0","An AI engine that runs on an Android smartphone with no internet after the model download, chatting in Arabic, French and English.","First version"],["Daily short-form video production","Vertical 9:16 videos with scripts, voiceover and 1080p montage for TikTok, Facebook and YouTube.","Ongoing production"]],
 
 contact_t:"Contact us",contact_s:"Tell us about your project and we will reply within one business day.",
@@ -569,7 +647,13 @@ perms:["Manage everything","Manage customers","Manage projects","Manage pricing"
 roles:["Owner","Admin","Manager","Client"],yes:"Yes",no:"No",
 int_status:"Integration status",save_cfg:"Save settings",
 
-my_proj:"My projects",recent:"Recent activity",priority:"Priority",type:"Type"
+my_proj:"My projects",recent:"Recent activity",priority:"Priority",type:"Type",
+bot_fab:"Ask us",bot_open:"Open the NEXORA AI assistant",bot_title:"NEXORA AI Assistant",bot_ai:"AI assistant",
+bot_greet:"Hello! I'm the NEXORA AI assistant. Ask me about our services, pricing, or how to get started.",
+bot_sug1:"What services do you offer?",bot_sug2:"What are your prices?",bot_sug3:"How do I start a project?",
+bot_ph:"Type your question…",bot_send:"Send",bot_close:"Close the assistant",bot_thinking:"Typing…",
+bot_error:"Sorry, the assistant can't be reached right now. Please try again or use the contact form.",
+bot_note:"Automated AI answers — for a quote, please use the contact form."
 }};
 let LANG = localStorage.getItem("nexora_lang") || "ar";
 const t = () => I18N[LANG];
@@ -890,6 +974,11 @@ function qualityHTML(){
   return `<section style="padding-top:0"><div class="wrap"><h2>${L.quality_t}</h2><p class="small">${L.quality_s}</p>
   <div class="pipeline">${L.quality_steps.map(([h,p],i)=>`<div class="step"><div class="num">${String(i+1).padStart(2,"0")}</div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div></div></section>`;
 }
+function explainerHTML(inSection){
+  const L=t();
+  const inner=`<div class="explainer"><h2>${L.video_t}</h2><figure><video controls preload="none" playsinline poster="assets/nexora-explainer-poster.jpg" src="assets/nexora-explainer.mp4" aria-label="${L.video_label}"></video><figcaption>${L.video_s}</figcaption></figure></div>`;
+  return inSection?`<section style="padding-bottom:0"><div class="wrap">${inner}</div></section>`:inner;
+}
 function vHome(){
   const L=t();
   const svcs=[["marketing",L.mkt],["web",L.web],["automation",L.auto],["media",L.media],["video",L.video],["localai",L.localai],["audit",L.audit],["visibility",L.visibility],["dialect",L.dialect],["discovery",L.discovery],["care",L.care]];
@@ -900,6 +989,7 @@ function vHome(){
   <div class="hp-grid">${svcs.map(([k,nm])=>`<div class="hp-mini" data-go="services"><div class="hp-ic">${ICONS[k]}</div><strong>${nm}</strong></div>`).join("")}</div>
   <div class="hp-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>${L.hero_pts[1]}</span></div></div>
   </div></div></div>
+  ${explainerHTML(true)}
   <section><div class="wrap"><h2>${L.svc_t}</h2><p class="small">${L.svc_s}</p>${svcCards()}</div></section>
   ${qualityHTML()}
   <section style="padding-top:0"><div class="wrap"><h2>${L.why_t}</h2><div class="grid g3">${L.why.map(([h,p])=>`<div class="card flat"><h3>${h}</h3><p>${p}</p></div>`).join("")}</div></div></section>
@@ -929,6 +1019,7 @@ function vPortfolio(){
   const icons=["media","localai","video"];
   return `<section><div class="wrap"><h1>${L.portfolio_t}</h1><p class="small">${L.portfolio_s}</p>
   <div class="grid g3 mt">${L.portfolio_items.map(([nm,d,st],i)=>`<div class="card svc-card"><div class="svc-top"><div class="svc-ic">${ICONS[icons[i]]}</div><span class="badge">${st}</span></div><h3>${nm}</h3><p>${d}</p></div>`).join("")}</div>
+  ${explainerHTML(false)}
   </div></section>${footerHTML()}`;
 }
 function vContact(){
@@ -1456,6 +1547,111 @@ initAuth();
     });
   }
   refresh();
+})();
+</script>
+<script>
+"use strict";
+/* ============ PUBLIC SERVICES ASSISTANT BOT ============
+   Floating chat widget for visitors: answers questions about the
+   services via POST /api/assistant (absolute Vercel URL so it also
+   works from the muse.ai private preview; the endpoint allows that
+   origin via CORS). The Gemini key stays server-side. On any failure
+   the widget shows an honest error — it never fakes a reply. */
+(function(){
+  var BOT_ENDPOINT="https://nexora-ai-nine-flame.vercel.app/api/assistant";
+  var fab=document.getElementById("botFab"), panel=document.getElementById("botPanel");
+  if(!fab||!panel) return;
+  var fabTxt=document.getElementById("botFabTxt"), title=document.getElementById("botTitle"),
+      aiLabel=document.getElementById("botAiLabel"), closeBtn=document.getElementById("botClose"),
+      msgs=document.getElementById("botMsgs"), sugs=document.getElementById("botSugs"),
+      form=document.getElementById("botForm"), input=document.getElementById("botInput"),
+      inputLabel=document.getElementById("botInputLabel"), sendBtn=document.getElementById("botSend"),
+      note=document.getElementById("botNote");
+  var greeted=false, pending=false;
+
+  function refreshLabels(){
+    var L=t();
+    fabTxt.textContent=L.bot_fab;
+    fab.setAttribute("aria-label",L.bot_open);
+    title.textContent=L.bot_title;
+    aiLabel.textContent=L.bot_ai;
+    closeBtn.setAttribute("aria-label",L.bot_close);
+    inputLabel.textContent=L.bot_ph;
+    input.setAttribute("placeholder",L.bot_ph);
+    sendBtn.textContent=L.bot_send;
+    note.textContent=L.bot_note;
+    sugs.innerHTML="";
+    [L.bot_sug1,L.bot_sug2,L.bot_sug3].forEach(function(q){
+      var b=document.createElement("button");
+      b.type="button"; b.className="bot-sug"; b.textContent=q;
+      b.addEventListener("click",function(){ send(q); });
+      sugs.appendChild(b);
+    });
+  }
+  function addMsg(text,who){
+    var d=document.createElement("div");
+    d.className="bot-msg "+who;
+    d.textContent=text;
+    msgs.appendChild(d);
+    msgs.scrollTop=msgs.scrollHeight;
+    return d;
+  }
+  function openBot(){
+    panel.hidden=false;
+    fab.setAttribute("aria-expanded","true");
+    if(!greeted){ greeted=true; addMsg(t().bot_greet,"bot"); }
+    input.focus();
+  }
+  function closeBot(){
+    panel.hidden=true;
+    fab.setAttribute("aria-expanded","false");
+    fab.focus();
+  }
+  async function send(text){
+    var q=String(text||"").trim();
+    if(!q||pending) return;
+    pending=true;
+    input.disabled=true; sendBtn.disabled=true;
+    addMsg(q,"user");
+    var bubble=addMsg(t().bot_thinking,"bot");
+    try{
+      var r=await fetch(BOT_ENDPOINT,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:q.slice(0,1000),language:LANG})
+      });
+      var data=await r.json().catch(function(){ return null; });
+      if(r.ok&&data&&data.ok===true&&typeof data.reply==="string"&&data.reply.trim()){
+        bubble.textContent=data.reply;
+      }else{
+        bubble.textContent=t().bot_error;
+        bubble.classList.add("err");
+      }
+    }catch(e){
+      bubble.textContent=t().bot_error;
+      bubble.classList.add("err");
+    }
+    msgs.scrollTop=msgs.scrollHeight;
+    pending=false;
+    input.disabled=false; sendBtn.disabled=false;
+    input.focus();
+  }
+  fab.addEventListener("click",function(){ panel.hidden?openBot():closeBot(); });
+  closeBtn.addEventListener("click",closeBot);
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!panel.hidden) closeBot();
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var q=input.value;
+    input.value="";
+    send(q);
+  });
+  if(window.MutationObserver){
+    new MutationObserver(function(){ refreshLabels(); })
+      .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
+  refreshLabels();
 })();
 </script>
 </body>
