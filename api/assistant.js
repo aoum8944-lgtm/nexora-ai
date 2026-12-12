@@ -30,6 +30,7 @@ ABOUT NEXORA AI
 - A global AI automation company based in Oran, Algeria, serving clients in Europe, the Gulf and worldwide.
 - The team works in Arabic, French and English. The website is trilingual (Arabic, French, English).
 - A human makes the final decision at every sensitive step (quotations, publishing, payments).
+- Internal work is organised into nine AI-agent departments under human supervision: CEO, CTO, Developer, Marketing, Sales, Research, Content, Finance and Security. The Finance department never transfers money or changes bank details, and Security takes no destructive action without owner approval.
 
 SERVICES (exactly these 11 — never invent others)
 1. NEXORA Marketing — AI-assisted social media content, advertising creatives, campaign planning and multilingual copywriting.
