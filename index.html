@@ -536,7 +536,7 @@ status:{pending:"قيد المراجعة",quoted:"تم إرسال عرض الس�
 amount:"المبلغ",date:"التاريخ",title:"العنوان",actions:"إجراءات",search:"بحث…",filter_all:"الكل",no_data:"لا توجد بيانات بعد.",view:"عرض",
 ticket_new:"تذكرة جديدة",ticket_subj:"الموضوع",ticket_msg:"وصف المشكلة أو الطلب",ticket_ok:"تم إنشاء التذكرة",
 settings_s:"تحديث بيانات حسابك.",save:"حفظ",saved:"تم الحفظ",
-own:{dash:"نظرة عامة",fin:"الإيرادات والمصاريف",cust:"العملاء",leads:"العملاء المحتملون",proj:"المشاريع",tasks:"المهام",usage:"الاستخدام والتقارير",audit:"سجل التدقيق",approvals:"الموافقات"},
+own:{dash:"نظرة عامة",fin:"الإيرادات والمصاريف",users:"المستخدمون المسجلون",cust:"العملاء",leads:"العملاء المحتملون",proj:"المشاريع",tasks:"المهام",usage:"الاستخدام والتقارير",audit:"سجل التدقيق",approvals:"الموافقات"},
 adm:{perms:"الأدوار والصلاحيات",catalog:"كتالوج الخدمات",pricing:"إدارة الأسعار",trans:"الترجمات",config:"الإعدادات"},
 rev:"الإيرادات",exp:"المصاريف",net:"الصافي",cust_n:"العملاء",leads_n:"عملاء محتملون",proj_n:"مشاريع نشطة",appr_n:"موافقات معلّقة",
 chart_rev:"الإيرادات والمصاريف — آخر 6 أشهر",
@@ -636,7 +636,7 @@ status:{pending:"En revue",quoted:"Devis envoyé",approved:"Approuvé",inprogres
 amount:"Montant",date:"Date",title:"Titre",actions:"Actions",search:"Rechercher…",filter_all:"Tous",no_data:"Aucune donnée pour le moment.",view:"Voir",
 ticket_new:"Nouveau ticket",ticket_subj:"Objet",ticket_msg:"Décrivez votre problème ou demande",ticket_ok:"Ticket créé",
 settings_s:"Mettre à jour les informations de votre compte.",save:"Enregistrer",saved:"Enregistré",
-own:{dash:"Aperçu",fin:"Revenus & dépenses",cust:"Clients",leads:"Prospects",proj:"Projets",tasks:"Tâches",usage:"Usage & rapports",audit:"Journal d'audit",approvals:"Approbations"},
+own:{dash:"Aperçu",fin:"Revenus & dépenses",users:"Utilisateurs inscrits",cust:"Clients",leads:"Prospects",proj:"Projets",tasks:"Tâches",usage:"Usage & rapports",audit:"Journal d'audit",approvals:"Approbations"},
 adm:{perms:"Rôles & permissions",catalog:"Catalogue de services",pricing:"Gestion des prix",trans:"Traductions",config:"Configuration"},
 rev:"Revenus",exp:"Dépenses",net:"Net",cust_n:"Clients",leads_n:"Prospects",proj_n:"Projets actifs",appr_n:"Approbations en attente",
 chart_rev:"Revenus & dépenses — 6 derniers mois",
@@ -736,7 +736,7 @@ status:{pending:"Under review",quoted:"Quotation sent",approved:"Approved",inpro
 amount:"Amount",date:"Date",title:"Title",actions:"Actions",search:"Search…",filter_all:"All",no_data:"No data yet.",view:"View",
 ticket_new:"New ticket",ticket_subj:"Subject",ticket_msg:"Describe your issue or request",ticket_ok:"Ticket created",
 settings_s:"Update your account details.",save:"Save",saved:"Saved",
-own:{dash:"Overview",fin:"Revenue & expenses",cust:"Customers",leads:"Leads",proj:"Projects",tasks:"Tasks",usage:"Usage & reports",audit:"Audit log",approvals:"Approvals"},
+own:{dash:"Overview",fin:"Revenue & expenses",users:"Registered users",cust:"Customers",leads:"Leads",proj:"Projects",tasks:"Tasks",usage:"Usage & reports",audit:"Audit log",approvals:"Approvals"},
 adm:{perms:"Roles & permissions",catalog:"Service catalog",pricing:"Pricing management",trans:"Translations",config:"Configuration"},
 rev:"Revenue",exp:"Expenses",net:"Net",cust_n:"Customers",leads_n:"Leads",proj_n:"Active projects",appr_n:"Pending approvals",
 chart_rev:"Revenue & expenses — last 6 months",
@@ -896,7 +896,7 @@ async function backendSendTicket(d){
    the is_owner flag can only be set from the Supabase dashboard / SQL editor
    — the prevent_owner_escalation trigger blocks API roles from setting it. */
 let AUTH = { user:null, profile:null, ready:false };
-let SB = { services:[], mine:{projects:[],invoices:[],tickets:[],quotations:[]}, all:{customers:[],leads:[],projects:[],invoices:[],audit:[]} };
+let SB = { services:[], mine:{projects:[],invoices:[],tickets:[],quotations:[]}, all:{customers:[],leads:[],projects:[],invoices:[],audit:[],users:[]} };
 const sbStatusMap = {
   requested:"pending", approved:"approved", in_progress:"inprogress", review:"pending",
   delivered:"delivered", completed:"delivered", cancelled:"closed",
@@ -930,18 +930,20 @@ async function loadSbData(){
   const svc = await client.from("services").select("id,slug").eq("is_active", true);
   if(!svc.error) SB.services = svc.data || [];
   if(isOwner){
-    const [c,l,p,i,au] = await Promise.all([
+    const [c,l,p,i,au,pr] = await Promise.all([
       client.from("customers").select("*").order("created_at",{ascending:false}),
       client.from("leads").select("*").order("created_at",{ascending:false}),
       client.from("projects").select("*").order("created_at",{ascending:false}),
       client.from("invoices").select("*").order("created_at",{ascending:false}),
-      client.from("audit_logs").select("*").order("created_at",{ascending:false})
+      client.from("audit_logs").select("*").order("created_at",{ascending:false}),
+      client.from("profiles").select("full_name,email,company_name,language,is_owner,created_at").order("created_at",{ascending:false})
     ]);
     if(!c.error) SB.all.customers = c.data || [];
     if(!l.error) SB.all.leads = l.data || [];
     if(!p.error) SB.all.projects = p.data || [];
     if(!i.error) SB.all.invoices = i.data || [];
     if(!au.error) SB.all.audit = au.data || [];
+    if(!pr.error) SB.all.users = pr.data || [];
   } else {
     const cid = await myCustomerId();
     if(!cid) return;
@@ -975,7 +977,7 @@ async function initAuth(){
     else AUTH.ready = true;
     client.auth.onAuthStateChange(async (event, session)=>{
       if(event === "SIGNED_IN" && session && session.user){ await refreshAuth(session.user); render(); }
-      else if(event === "SIGNED_OUT"){ AUTH = {user:null,profile:null,ready:true}; SB = {services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[],audit:[]}}; render(); }
+      else if(event === "SIGNED_OUT"){ AUTH = {user:null,profile:null,ready:true}; SB = {services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[],audit:[],users:[]}}; render(); }
     });
   }catch(e){ AUTH.ready = true; }
   /* No unconditional render here: the initial render() already ran, and a
@@ -1331,6 +1333,9 @@ function vOwner(){
     <h3 class="mt">${L.exp}</h3>${F.expenses.length?`<div class="tblwrap"><table><tr><th>${L.title}</th><th>${L.amount}</th><th>${L.date}</th></tr>${F.expenses.map(e=>`<tr><td>${esc(e[0])}</td><td>${money(e[1])}</td><td>${e[2]}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}
     <h3 class="mt">${L.pt.inv}</h3>${ownInv.length?`<div class="tblwrap"><table><tr><th>ID</th><th>${L.title}</th><th>${L.amount}</th><th>Status</th></tr>${ownInv.map(i=>`<tr><td>${i.id}</td><td>${esc(i.title)}</td><td>${money(i.amount)}</td><td><span class="badge ${i.status==='paid'?'ok':'warn'}">${i.status==='paid'?L.status.paid:L.status.unpaid}</span></td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}
     `;
+  } else if(sub==="users"){
+    const ownUsers=(SB.all.users||[]).map(x=>({name:x.full_name||"",email:x.email||"",company:x.company_name||"",lang:x.language||"",owner:x.is_owner===true,date:sbDate(x.created_at)}));
+    body=`<h2>${O.users} (${ownUsers.length})</h2>${ownUsers.length?`<div class="flex mb">${searchBox("flt")}</div><div class="tblwrap"><table><tr><th>${L.name}</th><th>${L.email}</th><th>${L.company}</th><th>${L.date}</th></tr>${ownUsers.map(x=>`<tr data-row="${esc((x.name+" "+x.email).toLowerCase())}"><td>${esc(x.name)}${x.owner?' <span class="badge ok">owner</span>':''}</td><td>${esc(x.email)}</td><td>${esc(x.company)}</td><td>${x.date}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}`;
   } else if(sub==="cust"){
     body=`<h2>${O.cust}</h2>${ownCust.length?`<div class="flex mb">${searchBox("flt")}</div><div class="tblwrap"><table><tr><th>${L.name}</th><th>${L.email}</th><th>${L.proj_n}</th><th>${L.amount}</th></tr>${ownCust.map(c=>`<tr data-row="${esc((c.name+" "+c.email).toLowerCase())}"><td>${esc(c.name)}</td><td>${esc(c.email)}</td><td>${c.projects}</td><td>${money(c.spent)}</td></tr>`).join("")}</table></div>`:`<p class="small">${L.no_data}</p>`}`;
   } else if(sub==="leads"){
@@ -1349,7 +1354,7 @@ function vOwner(){
   } else if(sub==="approvals"){
     body=`<h2>${O.approvals}</h2>${approvalList()}`;
   }
-  return `<div class="app">${sideBar([["dash",O.dash],["fin",O.fin],["cust",O.cust],["leads",O.leads],["proj",O.proj],["tasks",O.tasks],["usage",O.usage],["approvals",O.approvals],["audit",O.audit]],L.nav.owner)}<div class="main">${body}</div></div>`;
+  return `<div class="app">${sideBar([["dash",O.dash],["fin",O.fin],["users",O.users],["cust",O.cust],["leads",O.leads],["proj",O.proj],["tasks",O.tasks],["usage",O.usage],["approvals",O.approvals],["audit",O.audit]],L.nav.owner)}<div class="main">${body}</div></div>`;
 }
 function approvalList(){
   const L=t();
@@ -1444,7 +1449,7 @@ function auditLog(actor,action,entityType,entityId){
 function bind(root){
   root.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",e=>{ e.preventDefault(); if(el.dataset.svc) pendingSvc=el.dataset.svc; if(el.dataset.plan) pendingPlan=el.dataset.plan; go(el.dataset.go); }));
   root.querySelectorAll("[data-sub]").forEach(el=>el.addEventListener("click",()=>{ go(view,el.dataset.sub); }));
-  root.querySelectorAll("[data-act='logout']").forEach(el=>el.addEventListener("click",async ()=>{ const client=sb(); if(client){ try{ await client.auth.signOut(); }catch(e){} } AUTH={user:null,profile:null,ready:true}; SB={services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[],audit:[]}}; toast(t().logout_ok); go("home"); }));
+  root.querySelectorAll("[data-act='logout']").forEach(el=>el.addEventListener("click",async ()=>{ const client=sb(); if(client){ try{ await client.auth.signOut(); }catch(e){} } AUTH={user:null,profile:null,ready:true}; SB={services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[],audit:[],users:[]}}; toast(t().logout_ok); go("home"); }));
   root.querySelectorAll("[data-approve],[data-reject]").forEach(el=>el.addEventListener("click",()=>{
     const id=el.dataset.approve||el.dataset.reject, ap=DB.approvals.find(a=>a.id===id); if(!ap) return;
     ap.status = el.dataset.approve ? "approved" : "rejected";
