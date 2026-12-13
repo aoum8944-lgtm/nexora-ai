@@ -490,7 +490,7 @@ const I18N = {
 ar:{dir:"rtl",site_title:"NEXORA AI — الأتمتة بالذكاء الاصطناعي والتسويق والمواقع",meta_desc:"NEXORA AI من وهران، الجزائر: الأتمتة بالذكاء الاصطناعي والتسويق والمواقع وتدقيق الظهور في إجابات الذكاء الاصطناعي، للشركات في أوروبا والخليج والعالم. خطط من $5 شهرياً وبمراجعة بشرية.",
 nav:{home:"الرئيسية",about:"من نحن",services:"الخدمات",pricing:"الأسعار",portfolio:"أعمالنا",contact:"اتصل بنا",faq:"الأسئلة الشائعة",arch:"البنية التقنية",start:"ابدأ هنا",login:"تسجيل الدخول",register:"إنشاء حساب",logout:"تسجيل الخروج",portal:"بوابة العميل",owner:"لوحة المالك",admin:"الإدارة",agents:"مركز الأقسام"},
 hero_t:"نساعد الشركات وأصحاب المشاريع على النمو بالذكاء الاصطناعي",hero_s:"من وهران، نخدم الشركات والفرق الصغيرة وأصحاب المشاريع في أوروبا والخليج والعالم: تسويق ومواقع وأتمتة عملية بثلاث لغات، مع مراجعة بشرية قبل أي خطوة حساسة.",
-cta_start:"اطلب مشروعك",cta_services:"استكشف الخدمات",
+cta_start:"اطلب عرضًا لمشروعك",cta_services:"استكشف الخدمات",
 hero_pts:["تسعة أقسام وكلاء ذكاء اصطناعي تحت إشراف بشري","مراجعة المحتوى وفق قائمة جودة من 100 نقطة قبل النشر","موافقة صريحة قبل أي عملية مالية أو قانونية","ثلاث لغات: العربية، الفرنسية، الإنجليزية"],
 svc_t:"خدماتنا",svc_s:"إحدى عشرة وحدة متخصصة، هدف واحد: نموّ عملك — من التسويق والأتمتة إلى الإنتاج الإعلامي والذكاء الاصطناعي المحلي، مروراً بالتدقيق والظهور في إجابات الذكاء الاصطناعي والرعاية المستمرة.",
 mkt:"NEXORA Marketing",mkt_d:"محتوى وسائل التواصل بمساعدة الذكاء الاصطناعي، تصاميم إعلانية، تخطيط حملات، وكتابة متعددة اللغات.",
@@ -590,7 +590,7 @@ bot_note:"إجابات آلية من مساعد ذكاء اصطناعي — لط
 fr:{dir:"ltr",site_title:"NEXORA AI — Automatisation IA, marketing et sites web",meta_desc:"NEXORA AI, depuis Oran (Algérie) : automatisation IA, marketing, sites web et audit de visibilité dans les réponses IA, pour l'Europe, le Golfe et le monde. Dès 5 $/mois, revue humaine.",
 nav:{home:"Accueil",about:"À propos",services:"Services",pricing:"Tarifs",portfolio:"Réalisations",contact:"Contact",faq:"FAQ",arch:"Architecture",start:"Démarrer",login:"Connexion",register:"Créer un compte",logout:"Déconnexion",portal:"Portail client",owner:"Tableau du propriétaire",admin:"Administration",agents:"Centre des départements"},
 hero_t:"Nous aidons les entreprises et les porteurs de projet à grandir avec l'IA",hero_s:"Depuis Oran, nous servons les entreprises, les petites équipes et les porteurs de projet en Europe, dans le Golfe et dans le monde : marketing, sites et automatisation concrète en trois langues, avec revue humaine avant toute étape sensible.",
-cta_start:"Demander un projet",cta_services:"Découvrir les services",
+cta_start:"Demander un devis pour votre projet",cta_services:"Découvrir les services",
 hero_pts:["Neuf départements d'agents IA supervisés par des humains","Revue du contenu selon une checklist qualité de 100 points avant publication","Approbation explicite avant toute opération financière ou juridique","Trois langues : arabe, français, anglais"],
 svc_t:"Nos services",svc_s:"Onze pôles spécialisés, un seul objectif : votre croissance — du marketing et de l'automatisation à la production média, à l'IA locale, à l'audit et au suivi continu.",
 mkt:"NEXORA Marketing",mkt_d:"Contenu social assisté par IA, créas publicitaires, planification de campagnes et rédaction multilingue.",
@@ -690,7 +690,7 @@ bot_note:"Réponses automatiques d'un assistant IA — pour un devis, utilisez l
 en:{dir:"ltr",site_title:"NEXORA AI — AI Automation, Marketing & Websites",meta_desc:"NEXORA AI from Oran, Algeria: AI automation, marketing, websites and AI-answer visibility audits for Europe, the Gulf and worldwide. Plans from $5/month, human review.",
 nav:{home:"Home",about:"About",services:"Services",pricing:"Pricing",portfolio:"Portfolio",contact:"Contact",faq:"FAQ",arch:"Architecture",start:"Get started",login:"Log in",register:"Register",logout:"Log out",portal:"Client portal",owner:"Owner dashboard",admin:"Admin",agents:"Department center"},
 hero_t:"We help companies and project owners grow with AI",hero_s:"From Oran, we serve companies, small teams and project owners in Europe, the Gulf and worldwide: practical marketing, websites and automation in three languages, with human review before any sensitive step.",
-cta_start:"Request a project",cta_services:"Explore services",
+cta_start:"Request a quote for your project",cta_services:"Explore services",
 hero_pts:["Nine AI-agent departments under human supervision","Content reviewed against a 100-point quality checklist before publication","Explicit approval before any financial or legal action","Three languages: Arabic, French, English"],
 svc_t:"Our services",svc_s:"Eleven specialised units, one goal: growing your business — from marketing and automation to media production, local AI, audits and ongoing care.",
 mkt:"NEXORA Marketing",mkt_d:"AI-assisted social media content, advertising creatives, campaign planning and multilingual copywriting.",
@@ -1152,7 +1152,7 @@ function vServices(){ const L=t(); return `<section><div class="wrap"><h1>${L.sv
 <div class="notice blue mt"><strong>${L.int_status||""}</strong> — n8n: <span class="badge warn">${L.not_connected}</span> · AI API: <span class="badge ${backendAvailable()?"ok":"warn"}">${backendAvailable()?L.connected:L.not_connected}</span></div></div></section>${footerHTML()}`; }
 function pricingHTML(){
   const L=t(), C=L.clarity, P=DB.prices;
-  const plan=(key,nm,price,fs,pop)=>`<div class="card${pop?' pop':''}">${pop?`<span class="badge cyan">${L.popular}</span>`:''}<h3>${nm}</h3>
+  const plan=(key,nm,price,fs,pop)=>`<div class="card${pop?' pop':''}"><h3>${nm}</h3>
   <div class="price">${price?money(price):L.custom}</div><div class="small">${price?L.per_m:L.custom_note}</div>
   <ul class="tick">${fs.map(f=>`<li>${f}</li>`).join("")}</ul><button type="button" class="btn ${pop?'':'ghost'}" data-go="contact" data-plan="${key}" style="width:100%">${L.choose}</button></div>`;
   const detailRows=C.plan_labels.map((label,i)=>`<tr><td>${label}</td>${C.plan_details.map(details=>`<td class="${details[i].includes(C.owner_todo)?"owner-todo":""}">${details[i]}</td>`).join("")}</tr>`).join("");
@@ -1186,7 +1186,7 @@ function vContact(){
   <label class="f" for="cEmail">${L.email}</label><input class="in" id="cEmail" type="email" maxlength="254" autocomplete="email"><div class="err" id="e-cEmail"></div>
   <label class="f" for="cCompany">${L.company}</label><input class="in" id="cCompany" maxlength="120" autocomplete="organization"><div class="err" id="e-cCompany"></div>
   <div class="hp-field" aria-hidden="true"><label>Website<input id="cWebsite" name="website" autocomplete="off" tabindex="-1"></label></div>
-  <label class="f" for="cSvc">${L.service}</label><select class="in" id="cSvc"><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select>
+  <label class="f" for="cSvc">${L.service}</label><select class="in" id="cSvc" required><option value="">—</option><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select>
   <label class="f" for="cMsg">${L.message}</label><textarea class="in" id="cMsg" rows="4" maxlength="4000"></textarea><div class="err" id="e-cMsg"></div>
   <p class="small">${L.privacy_notice}</p>
   <label class="consent"><input type="checkbox" id="cConsent"> <span>${L.privacy_consent}</span></label><div class="err" id="e-cConsent"></div>
@@ -1265,7 +1265,7 @@ function vPortal(){
     <h3 class="mt">${L.my_proj}</h3>${myProj.length?myProj.map(p=>`<div class="card flat mb"><div class="flex" style="justify-content:space-between"><strong>${esc(p.name)}</strong><span>${p.progress}%</span></div><div class="bar mt" role="progressbar" aria-valuenow="${p.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(p.name)}"><i style="width:${p.progress}%"></i></div></div>`).join(""):`<p class="small">${L.no_data}</p>`}`;
   } else if(sub==="newreq"){
     body=`<h2>${L.req_t}</h2><p class="small">${L.req_desc}</p><form id="reqForm" novalidate style="max-width:560px">
-    <label class="f" for="qSvc">${L.service}</label><select class="in" id="qSvc"><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select>
+    <label class="f" for="qSvc">${L.service}</label><select class="in" id="qSvc" required><option value="">—</option><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select>
     <label class="f" for="qTitle">${L.title}</label><input class="in" id="qTitle" maxlength="160"><div class="err" id="e-qTitle"></div>
     <label class="f" for="qDesc">${L.desc}</label><textarea class="in" id="qDesc" rows="4" maxlength="4000"></textarea><div class="err" id="e-qDesc"></div>
     <label class="f" for="qBudget">${L.budget}</label><input class="in" id="qBudget" type="number" min="0">
@@ -1514,6 +1514,7 @@ function bind(root){
     if(em.length>254){ setErr("e-cEmail",L.err_too_long); ok=false; } else if(!emailOk(em)){ setErr("e-cEmail",L.err_email); ok=false; } else setErr("e-cEmail","");
     if(co.length>120){ setErr("e-cCompany",L.err_too_long); ok=false; } else setErr("e-cCompany","");
     if(!msg){ setErr("e-cMsg",L.err_req); ok=false; } else if(msg.length>4000){ setErr("e-cMsg",L.err_too_long); ok=false; } else setErr("e-cMsg","");
+    if(!svc){ setErr("e-backend",L.err_req); ok=false; }
     if(!document.getElementById("cConsent").checked){ setErr("e-cConsent",L.err_req); ok=false; } else setErr("e-cConsent","");
     if(!ok) return;
     /* POST to the server endpoint first (it validates + inserts the lead).
