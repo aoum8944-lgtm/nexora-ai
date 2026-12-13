@@ -103,6 +103,8 @@
 /* overflow-x:clip (hidden fallback) stops sideways scrolling without creating
    a scroll container, so the sticky header keeps working. */
 html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+#contact-form{scroll-margin-top:170px}
+@media (max-width:720px){#contact-form{scroll-margin-top:220px}}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,"Noto Sans Arabic",Arial,sans-serif;
   background:
     radial-gradient(900px 480px at 85% -120px,rgba(56,189,248,.14),transparent 60%),
@@ -573,7 +575,7 @@ work_items:[
 ],
 plan_detail_t:"تفاصيل باقتي Starter وBusiness",plan_detail_s:"الحقول غير المؤكدة لا نخمّنها؛ تظهر كحقول ليؤكدها صاحب الموقع، ويُحسم النطاق النهائي في عرض سعر مكتوب قبل أي التزام.",plan_labels:["ما تتضمنه","عدد المخرجات","مدة التنفيذ","التعديلات","تكاليف إضافية محتملة"],
 plan_details:[["خدمة واحدة من اختيارك، محتوى أو موقع أساسي، دعم بالبريد الإلكتروني، تقرير شهري.","يملأها صاحب الموقع: العدد الدقيق للمخرجات شهرياً.","يملأها صاحب الموقع: مدة التنفيذ أو موعد التسليم.","يملأها صاحب الموقع: عدد جولات التعديل المشمولة.","يملأها صاحب الموقع: أي أدوات أو إعلانات أو استضافة أو تكاليف خارجية."],["خدمتان مجتمعتان، أتمتة سير عمل أساسية، دعم ذو أولوية، تقارير أسبوعية، اجتماع مراجعة شهري.","يملأها صاحب الموقع: العدد الدقيق للمخرجات شهرياً لكل خدمة.","يملأها صاحب الموقع: مدة التنفيذ أو موعد التسليم.","يملأها صاحب الموقع: عدد جولات التعديل المشمولة.","يملأها صاحب الموقع: أي أدوات أو إعلانات أو استضافة أو تكاليف خارجية."]],
-plan_note:"لا توجد وسيلة دفع على الموقع حالياً. اختيار خطة يفتح نموذج التواصل فقط، ولا يعني شراءً أو التزاماً قبل عرض سعر مكتوب وموافقة بشرية.",plan_interest:"أرغب في الاستفسار عن خطة",
+plan_note:"لا توجد وسيلة دفع على الموقع حالياً. اختيار خطة يفتح نموذج التواصل فقط، ولا يعني شراءً أو التزاماً قبل عرض سعر مكتوب وموافقة بشرية.",plan_interest:"أرغب في الاستفسار عن خطة",form_plan:"الباقة (اختياري)",form_plan_none:"بدون باقة محددة",form_service2:"الخدمة الثانية (باقة الأعمال)",form_help_choose:"أحتاج مساعدة في الاختيار",form_business_hint:"باقة الأعمال تشمل خدمتين: اختر خدمتين أو «أحتاج مساعدة في الاختيار».",
 quality_detail_t:"كيف تعمل قائمة الجودة من 100 نقطة؟",quality_detail:"هي قائمة مراجعة داخلية، لا شهادة خارجية ولا ضمان نتيجة. توزّع النقاط على الحقائق 25، والإبداع 20، والبصريات 20، والصوت 15، وحقوق النشر 10، والنشر 10. أي خطأ حرج في الحقائق أو حقوق النشر يوقف التسليم حتى يُصحَّح، والنشر النهائي يحتاج موافقة بشرية.",
 offline_t:"متطلبات العمل دون إنترنت — Local AI Engine",offline_items:["هاتف أندرويد واتصال إنترنت أولي لتنزيل التطبيق والنموذج.","النموذج الحالي 0.5B بحجم نحو 469 ميغابايت؛ اترك مساحة حرة إضافية للتطبيق والبيانات.","بعد التنزيل تعمل المحادثة محلياً دون إنترنت بالعربية والفرنسية والإنجليزية.","السرعة واستهلاك الذاكرة يختلفان حسب الهاتف. تقدير عملي: اترك نحو 1 غيغابايت ذاكرة/مساحة حرة كاحتياط، لكن الأداء لم يُتحقق منه بعد على هاتف المالك ولا نعد بسرعة محددة."],
 after_t:"ماذا يحدث بعد الإرسال؟",after_steps:[["نراجع طلبك","نقرأ الخدمة والوصف والبيانات التي أرسلتها."],["نردّ بالخطوة التالية","قد نطلب توضيحاً أو نرسل عرض سعر مكتوباً يوضح النطاق والسعر."],["موافقة بشرية","لا يبدأ أي التزام مالي أو تعاقدي أو حساس دون موافقة بشرية صريحة."],["تأكيد الحفظ","لا تظهر رسالة النجاح إلا بعد حفظ الطلب؛ إذا ظهر خطأ فالطلب لم يُرسل وتبقى بياناتك في النموذج للمحاولة مجدداً."]],
@@ -673,7 +675,7 @@ work_items:[
 ],
 plan_detail_t:"Détail des formules Starter et Business",plan_detail_s:"Nous ne devinons pas les détails non confirmés : ils apparaissent comme des champs à compléter par le propriétaire, et le périmètre final est fixé dans un devis écrit avant tout engagement.",plan_labels:["Ce qui est inclus","Nombre de livrables","Délai d'exécution","Révisions","Coûts supplémentaires possibles"],
 plan_details:[["Un service au choix, contenu ou site de base, support par e-mail, rapport mensuel.","À compléter par le propriétaire : nombre exact de livrables par mois.","À compléter par le propriétaire : délai d'exécution ou date de livraison.","À compléter par le propriétaire : nombre de cycles de révision inclus.","À compléter par le propriétaire : outils, publicité, hébergement ou autres coûts externes."],["Deux services combinés, automatisation de base, support prioritaire, rapports hebdomadaires, réunion mensuelle.","À compléter par le propriétaire : nombre exact de livrables par mois et par service.","À compléter par le propriétaire : délai d'exécution ou date de livraison.","À compléter par le propriétaire : nombre de cycles de révision inclus.","À compléter par le propriétaire : outils, publicité, hébergement ou autres coûts externes."]],
-plan_note:"Aucun moyen de paiement n'est disponible sur le site pour le moment. Choisir une formule ouvre seulement le formulaire de contact et ne vaut ni achat ni engagement avant un devis écrit et une approbation humaine.",plan_interest:"Je souhaite des informations sur la formule",
+plan_note:"Aucun moyen de paiement n'est disponible sur le site pour le moment. Choisir une formule ouvre seulement le formulaire de contact et ne vaut ni achat ni engagement avant un devis écrit et une approbation humaine.",plan_interest:"Je souhaite des informations sur la formule",form_plan:"Formule (optionnel)",form_plan_none:"Aucune formule précise",form_service2:"Deuxième service (Business)",form_help_choose:"J'ai besoin d'aide pour choisir",form_business_hint:"La formule Business couvre deux services : choisissez-en deux ou « aide pour choisir ».",
 quality_detail_t:"Comment fonctionne la checklist qualité sur 100 points ?",quality_detail:"C'est une checklist interne de revue, pas une certification externe ni une garantie de résultat. Les points sont répartis entre faits 25, créativité 20, visuel 20, audio 15, droits d'auteur 10 et publication 10. Toute erreur critique sur les faits ou les droits bloque la livraison jusqu'à correction, et la publication finale exige une approbation humaine.",
 offline_t:"Conditions du hors ligne — Local AI Engine",offline_items:["Un smartphone Android et une connexion initiale pour télécharger l'application et le modèle.","Le modèle actuel 0.5B pèse environ 469 Mo ; prévoyez de l'espace libre supplémentaire pour l'application et les données.","Après téléchargement, la discussion fonctionne localement hors ligne en arabe, français et anglais.","Vitesse et mémoire dépendent du téléphone. Estimation pratique : gardez environ 1 Go de marge mémoire/espace, mais les performances ne sont pas encore vérifiées sur le téléphone du propriétaire et aucune vitesse précise n'est promise."],
 after_t:"Que se passe-t-il après l'envoi ?",after_steps:[["Nous examinons votre demande","Nous lisons le service, la description et les informations envoyées."],["Nous répondons avec la prochaine étape","Nous pouvons demander une précision ou envoyer un devis écrit avec périmètre et prix."],["Approbation humaine","Aucun engagement financier, contractuel ou sensible ne commence sans approbation humaine explicite."],["Confirmation d'enregistrement","Le message de réussite n'apparaît qu'après l'enregistrement ; en cas d'erreur, la demande n'est pas envoyée et vos données restent dans le formulaire pour réessayer."]],
@@ -773,7 +775,7 @@ work_items:[
 ],
 plan_detail_t:"Starter and Business plan details",plan_detail_s:"We do not guess unconfirmed details: they appear as fields for the site owner to confirm, and the final scope is set in a written quote before any commitment.",plan_labels:["What is included","Number of outputs","Delivery time","Revisions","Possible extra costs"],
 plan_details:[["One service of your choice, basic content or website, email support, monthly report.","To be completed by the site owner: exact number of outputs per month.","To be completed by the site owner: delivery time or delivery date.","To be completed by the site owner: number of revision rounds included.","To be completed by the site owner: any tools, advertising, hosting or other external costs."],["Two combined services, basic workflow automation, priority support, weekly reports, monthly review meeting.","To be completed by the site owner: exact number of outputs per month for each service.","To be completed by the site owner: delivery time or delivery date.","To be completed by the site owner: number of revision rounds included.","To be completed by the site owner: any tools, advertising, hosting or other external costs."]],
-plan_note:"No payment option is available on the site at the moment. Choosing a plan only opens the contact form and is not a purchase or commitment before a written quote and human approval.",plan_interest:"I would like to ask about the plan",
+plan_note:"No payment option is available on the site at the moment. Choosing a plan only opens the contact form and is not a purchase or commitment before a written quote and human approval.",plan_interest:"I would like to ask about the plan",form_plan:"Plan (optional)",form_plan_none:"No specific plan",form_service2:"Second service (Business plan)",form_help_choose:"I need help choosing",form_business_hint:"The Business plan covers two services: pick two, or choose help-me-choose.",
 quality_detail_t:"How does the 100-point quality checklist work?",quality_detail:"It is an internal review checklist, not an external certification or a guaranteed result. Points are allocated across facts 25, creative 20, visuals 20, audio 15, copyright 10 and publishing 10. Any critical fact or copyright error blocks delivery until corrected, and final publishing requires human approval.",
 offline_t:"Offline requirements — Local AI Engine",offline_items:["An Android smartphone and an initial internet connection to download the app and model.","The current 0.5B model is about 469 MB; leave extra free storage for the app and data.","After download, chat works locally offline in Arabic, French and English.","Speed and memory use depend on the phone. Practical estimate: keep about 1 GB of memory/storage headroom, but performance is not yet verified on the owner phone and no specific speed is promised."],
 after_t:"What happens after you send?",after_steps:[["We review your request","We read the service, description and details you sent."],["We reply with the next step","We may ask for clarification or send a written quote with scope and price."],["Human approval","No financial, contractual or sensitive commitment starts without explicit human approval."],["Saved confirmation","The success message appears only after the request is saved; if an error appears, it was not sent and your data stays in the form so you can retry."]],
@@ -1042,8 +1044,37 @@ const svcName = k => ({marketing:t().mkt,web:t().web,automation:t().auto,media:t
 const localBadge = () => `<p><span class="badge warn">${t().local_only}</span></p>`;
 const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:NEXORA_CONFIG.currency}).format(Number(n)||0);
 /* ============ ROUTING ============ */
-let view="home", sub="dash", pendingSvc=null, pendingPlan=null;
-function go(v,s){ view=v; sub=s||"dash"; const h="#/"+v+((v==="portal"||v==="owner"||v==="admin")&&sub&&sub!=="dash"?"/"+sub:""); if(location.hash!==h) location.hash=h; render(); window.scrollTo(0,0); }
+let view="home", sub="dash", pendingSvc=null, pendingPlan=null, pendingScrollForm=false;
+/* Stable-ID form state: survives re-renders / language switches. Values are
+   IDs (web, business, help_choose), never translated UI text. */
+const FORM_STATE={name:"",email:"",company:"",plan:"",services:[],message:"",consent:false};
+function captureFormState(){
+  const g=id=>document.getElementById(id);
+  if(!g("contactForm")) return;
+  FORM_STATE.name=g("cName")?g("cName").value:"";
+  FORM_STATE.email=g("cEmail")?g("cEmail").value:"";
+  FORM_STATE.company=g("cCompany")?g("cCompany").value:"";
+  FORM_STATE.plan=g("cPlan")?g("cPlan").value:"";
+  const sv=[g("cSvc")?g("cSvc").value:"",g("cSvc2")?g("cSvc2").value:""].filter(Boolean);
+  FORM_STATE.services=[...new Set(sv)];
+  FORM_STATE.message=g("cMsg")?g("cMsg").value:"";
+  FORM_STATE.consent=!!(g("cConsent")&&g("cConsent").checked);
+}
+function restoreFormState(){
+  const g=id=>document.getElementById(id);
+  if(!g("contactForm")) return;
+  if(g("cName"))g("cName").value=FORM_STATE.name||"";
+  if(g("cEmail"))g("cEmail").value=FORM_STATE.email||"";
+  if(g("cCompany"))g("cCompany").value=FORM_STATE.company||"";
+  if(g("cPlan"))g("cPlan").value=FORM_STATE.plan||"";
+  if(g("cSvc"))g("cSvc").value=FORM_STATE.services[0]||"";
+  const wrap=g("cSvc2Wrap");
+  if(wrap)wrap.hidden=FORM_STATE.plan!=="business";
+  if(g("cSvc2"))g("cSvc2").value=FORM_STATE.services[1]||"";
+  if(g("cMsg"))g("cMsg").value=FORM_STATE.message||"";
+  if(g("cConsent"))g("cConsent").checked=!!FORM_STATE.consent;
+}
+function go(v,s){ view=v; sub=s||"dash"; const h="#/"+v+((v==="portal"||v==="owner"||v==="admin")&&sub&&sub!=="dash"?"/"+sub:""); if(location.hash!==h) location.hash=h; render(); if(!pendingScrollForm) window.scrollTo(0,0); }
 function parseHash(){ const m=(location.hash||"").match(/^#\/([a-z]+)(?:\/([a-z]+))?$/); if(!m) return false; const known=["home","about","services","pricing","portfolio","contact","faq","arch","start","privacy","terms","login","register","portal","owner","agents","admin"]; if(known.indexOf(m[1])===-1) return false; const v=m[1], s=m[2]||"dash"; if(view!==v||sub!==s){ view=v; sub=s; return true; } return false; }
 window.addEventListener("hashchange",function(){ if(parseHash()){ render(); window.scrollTo(0,0); } });
 function render(){
@@ -1063,13 +1094,15 @@ function render(){
   if(u) html+=`<button data-act="logout">${n.logout} (${esc(u.name.split(" ")[0])})</button>`;
   else html+=`<a href="#/login" data-go="login" class="${view==='login'?'on':''}">${n.login}</a><a href="#/register" data-go="register" class="${view==='register'?'on':''}">${n.register}</a>`;
   document.getElementById("mainNav").innerHTML=html;
+  captureFormState();
   const app=document.getElementById("app");
   const V={home:vHome,about:vAbout,services:vServices,pricing:vPricing,portfolio:vPortfolio,contact:vContact,faq:vFaq,arch:vArch,start:vStart,privacy:vPrivacy,terms:vTerms,login:vLogin,register:vRegister,portal:vPortal,owner:vOwner,agents:vAgents,admin:vAdmin};
   app.innerHTML=(V[view]||vHome)();
-  const svcSel=document.getElementById("cSvc")||document.getElementById("qSvc"); if(svcSel&&pendingSvc){ svcSel.value=pendingSvc; pendingSvc=null; }
-  const cMsg=document.getElementById("cMsg");
-  if(cMsg&&pendingPlan&&!cMsg.value){ const planName={starter:t().plan1,business:t().plan2,enterprise:t().plan3}[pendingPlan]||pendingPlan; cMsg.value=t().clarity.plan_interest+" "+planName+"."; }
-  if(cMsg&&pendingPlan) pendingPlan=null;
+  if(pendingSvc){ FORM_STATE.services=[pendingSvc]; pendingSvc=null; }
+  if(pendingPlan){ FORM_STATE.plan=pendingPlan;
+    if(!FORM_STATE.message){ const planName={starter:t().plan1,business:t().plan2,enterprise:t().plan3}[pendingPlan]||pendingPlan; FORM_STATE.message=t().clarity.plan_interest+" "+planName+"."; }
+    pendingPlan=null; }
+  restoreFormState();
   /* A11y: table headers + hidden captions from the nearest preceding heading. */
   const heads=Array.from(app.querySelectorAll("h1,h2,h3"));
   app.querySelectorAll("table").forEach(function(tbl){
@@ -1079,6 +1112,7 @@ function render(){
     const c=document.createElement("caption"); c.className="visually-hidden"; c.textContent=cap||t().title; tbl.prepend(c);
   });
   bind(document);
+  if(pendingScrollForm){ pendingScrollForm=false; const f=document.getElementById("contact-form"); if(f&&typeof f.scrollIntoView==="function") f.scrollIntoView({block:"start"}); }
 }
 function footerHTML(){
   const n=t().nav;
@@ -1108,7 +1142,7 @@ function svcCards(featured){
   const status={marketing:C.status_available,web:C.status_available,automation:C.status_available,media:C.status_dev,video:C.status_available,localai:C.status_first,audit:C.status_available,visibility:C.status_available,dialect:C.status_available,discovery:C.status_available,care:C.status_available};
   const allItems=[["marketing",L.mkt,L.mkt_d,L.features.slice(0,4),0],["web",L.web,L.web_d,L.features.slice(4,8),0],["automation",L.auto,L.auto_d,L.features.slice(8,12),0],["media",L.media,L.media_d,L.media_f,1],["video",L.video,L.video_d,L.video_f,1],["localai",L.localai,L.localai_d,L.localai_f,1],["audit",L.audit,L.audit_d,L.audit_f,1,1],["visibility",L.visibility,L.visibility_d,L.visibility_f,1,1],["dialect",L.dialect,L.dialect_d,L.dialect_f,1,1],["discovery",L.discovery,L.discovery_d,L.discovery_f,1,1],["care",L.care,L.care_d,L.care_f,1,1]];
   const items=featured?allItems.slice(0,3):allItems;
-  return `<div class="grid g3" ${featured?'data-featured-services="3"':'data-all-services="11"'}>${items.map(([k,nm,d,fs,isNew,price])=>`<div class="card svc-card"><div class="svc-top"><div class="svc-ic">${ICONS[k]}</div><div class="badges"><span class="badge ${k==="media"?"warn":k==="localai"?"cyan":"ok"}">${status[k]}</span>${isNew?`<span class="badge cyan">${L.new_badge}</span>`:''}</div></div><h3>${nm}</h3><p>${d}</p><ul class="tick">${fs.map(f=>`<li>${f}</li>`).join("")}</ul>${price?`<p class="small"><strong>${L.custom_quote}</strong></p>`:''}<button type="button" class="btn sm ghost" data-go="contact" data-svc="${k}">${L.cta_start}</button></div>`).join("")}</div>`;
+  return `<div class="grid g3" ${featured?'data-featured-services="3"':'data-all-services="11"'}>${items.map(([k,nm,d,fs,isNew,price])=>`<div class="card svc-card"><div class="svc-top"><div class="svc-ic">${ICONS[k]}</div><div class="badges"><span class="badge ${k==="media"?"warn":k==="localai"?"cyan":"ok"}">${status[k]}</span>${isNew?`<span class="badge cyan">${L.new_badge}</span>`:''}</div></div><h3>${nm}</h3><p>${d}</p><ul class="tick">${fs.map(f=>`<li>${f}</li>`).join("")}</ul>${price?`<p class="small"><strong>${L.custom_quote}</strong></p>`:''}<button type="button" class="btn sm ghost" data-go="contact" data-scroll-form="1" data-svc="${k}">${L.cta_start}</button></div>`).join("")}</div>`;
 }
 function qualityHTML(){
   const L=t(), C=L.clarity;
@@ -1129,7 +1163,7 @@ function vHome(){
   const L=t(), C=L.clarity;
   return `<div class="hero"><div class="wrap"><div class="hero-grid"><div class="hero-copy"><h1>${L.hero_t}</h1><p class="lead">${L.hero_s}</p>
   <ul class="tick">${L.hero_pts.map(p=>`<li>${p}</li>`).join("")}</ul>
-  <div class="cta"><button type="button" class="btn" data-go="contact">${L.cta_start}</button><button type="button" class="btn ghost" data-go="services">${L.cta_services}</button></div>
+  <div class="cta"><button type="button" class="btn" data-go="contact" data-scroll-form="1">${L.cta_start}</button><button type="button" class="btn ghost" data-go="services">${L.cta_services}</button></div>
   <p class="hero-note">${C.no_account}</p></div>
   <div class="hero-panel"><div class="hp-head"><span class="hp-dot"></span>${C.who_t}</div>
   ${C.who_items.map(([h,p],i)=>`<div class="hp-item"><div class="hp-ic">${ICONS[["marketing","web","automation"][i]]}</div><div><strong>${h}</strong><span>${p}</span></div></div>`).join("")}
@@ -1154,7 +1188,7 @@ function pricingHTML(){
   const L=t(), C=L.clarity, P=DB.prices;
   const plan=(key,nm,price,fs,pop)=>`<div class="card${pop?' pop':''}"><h3>${nm}</h3>
   <div class="price">${price?money(price):L.custom}</div><div class="small">${price?L.per_m:L.custom_note}</div>
-  <ul class="tick">${fs.map(f=>`<li>${f}</li>`).join("")}</ul><button type="button" class="btn ${pop?'':'ghost'}" data-go="contact" data-plan="${key}" style="width:100%">${L.choose}</button></div>`;
+  <ul class="tick">${fs.map(f=>`<li>${f}</li>`).join("")}</ul><button type="button" class="btn ${pop?'':'ghost'}" data-go="contact" data-scroll-form="1" data-plan="${key}" style="width:100%">${L.choose}</button></div>`;
   const detailRows=C.plan_labels.map((label,i)=>`<tr><td>${label}</td>${C.plan_details.map(details=>`<td class="${details[i].includes(C.owner_todo)?"owner-todo":""}">${details[i]}</td>`).join("")}</tr>`).join("");
   return `<section><div class="wrap"><h2>${L.pricing_t}</h2><p class="small">${L.pricing_s}</p>
   <div class="grid g3">${plan("starter",L.plan1,P.starter,L.p1f,false)}${plan("business",L.plan2,P.business,L.p2f,true)}${plan("enterprise",L.plan3,P.enterprise,L.p3f,false)}</div>
@@ -1181,17 +1215,20 @@ function vContact(){
   <h2 class="mt">${C.after_t}</h2><div class="trust-grid">${C.after_steps.map(([h,p],i)=>`<div class="card flat"><div class="num" style="font-size:1.35rem;font-weight:800">${String(i+1).padStart(2,"0")}</div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
   <div class="card flat mb"><h3>${C.privacy_plain_t}</h3><p>${C.privacy_plain}</p><p><a href="#/privacy" data-go="privacy">${L.privacy_t}</a></p></div>
   <div class="success-box" id="contactSuccess" role="status" hidden><strong>${C.success_t}</strong><p>${C.success_s}</p></div>
-  <form id="contactForm" novalidate>
+  <div id="contact-form"><h2>${L.contact_t}</h2><form id="contactForm" novalidate>
   <label class="f" for="cName">${L.name}</label><input class="in" id="cName" maxlength="120" autocomplete="name"><div class="err" id="e-cName"></div>
   <label class="f" for="cEmail">${L.email}</label><input class="in" id="cEmail" type="email" maxlength="254" autocomplete="email"><div class="err" id="e-cEmail"></div>
   <label class="f" for="cCompany">${L.company}</label><input class="in" id="cCompany" maxlength="120" autocomplete="organization"><div class="err" id="e-cCompany"></div>
   <div class="hp-field" aria-hidden="true"><label>Website<input id="cWebsite" name="website" autocomplete="off" tabindex="-1"></label></div>
-  <label class="f" for="cSvc">${L.service}</label><select class="in" id="cSvc" required><option value="">—</option><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select>
+  <label class="f" for="cPlan">${C.form_plan}</label><select class="in" id="cPlan"><option value="">${C.form_plan_none}</option><option value="starter">${L.plan1}</option><option value="business">${L.plan2}</option><option value="enterprise">${L.plan3}</option></select>
+  <p class="small" id="cBusinessHint" hidden>${C.form_business_hint}</p>
+  <label class="f" for="cSvc">${L.service}</label><select class="in" id="cSvc" required><option value="">—</option><option value="help_choose">${C.form_help_choose}</option><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select>
+  <div id="cSvc2Wrap" hidden><label class="f" for="cSvc2">${C.form_service2}</label><select class="in" id="cSvc2"><option value="">—</option><option value="help_choose">${C.form_help_choose}</option><option value="marketing">${L.mkt}</option><option value="web">${L.web}</option><option value="automation">${L.auto}</option><option value="media">${L.media}</option><option value="video">${L.video}</option><option value="localai">${L.localai}</option><option value="audit">${L.audit}</option><option value="visibility">${L.visibility}</option><option value="dialect">${L.dialect}</option><option value="discovery">${L.discovery}</option><option value="care">${L.care}</option></select></div>
   <label class="f" for="cMsg">${L.message}</label><textarea class="in" id="cMsg" rows="4" maxlength="4000"></textarea><div class="err" id="e-cMsg"></div>
   <p class="small">${L.privacy_notice}</p>
   <label class="consent"><input type="checkbox" id="cConsent"> <span>${L.privacy_consent}</span></label><div class="err" id="e-cConsent"></div>
   <div class="err" id="e-backend" role="alert"></div>
-  <button class="btn mt" type="submit">${L.send}</button></form></div></section>${footerHTML()}`;
+  <button class="btn mt" type="submit">${L.send}</button></form></div></div></section>${footerHTML()}`;
 }
 function vFaq(){
   const L=t();
@@ -1447,7 +1484,7 @@ function auditLog(actor,action,entityType,entityId){
   }catch(e){}
 }
 function bind(root){
-  root.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",e=>{ e.preventDefault(); if(el.dataset.svc) pendingSvc=el.dataset.svc; if(el.dataset.plan) pendingPlan=el.dataset.plan; go(el.dataset.go); }));
+  root.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",e=>{ e.preventDefault(); if(el.dataset.svc) pendingSvc=el.dataset.svc; if(el.dataset.plan) pendingPlan=el.dataset.plan; if(el.dataset.scrollForm) pendingScrollForm=true; go(el.dataset.go); }));
   root.querySelectorAll("[data-sub]").forEach(el=>el.addEventListener("click",()=>{ go(view,el.dataset.sub); }));
   root.querySelectorAll("[data-act='logout']").forEach(el=>el.addEventListener("click",async ()=>{ const client=sb(); if(client){ try{ await client.auth.signOut(); }catch(e){} } AUTH={user:null,profile:null,ready:true}; SB={services:[],mine:{projects:[],invoices:[],tickets:[],quotations:[]},all:{customers:[],leads:[],projects:[],invoices:[],audit:[],users:[]}}; toast(t().logout_ok); go("home"); }));
   root.querySelectorAll("[data-approve],[data-reject]").forEach(el=>el.addEventListener("click",()=>{
@@ -1498,14 +1535,20 @@ function bind(root){
     root.querySelectorAll("[data-row]").forEach(r=>{ r.style.display = (r.dataset.row.includes(q) && (!s||r.dataset.status===s)) ? "" : "none"; }); }
   if(flt) flt.addEventListener("input",applyFilter);
   if(fltS) fltS.addEventListener("change",applyFilter);
+  const planSel=root.querySelector("#cPlan");
+  if(planSel) planSel.addEventListener("change",()=>{ captureFormState(); const w=document.getElementById("cSvc2Wrap"),h=document.getElementById("cBusinessHint"); const biz=planSel.value==="business"; if(w)w.hidden=!biz; if(h)h.hidden=!biz; });
+  ["cName","cEmail","cCompany","cSvc","cSvc2","cMsg","cConsent"].forEach(id=>{ const el=root.querySelector("#"+id); if(el) el.addEventListener("input",captureFormState); if(el) el.addEventListener("change",captureFormState); });
+  const hint=document.getElementById("cBusinessHint"); if(hint) hint.hidden=FORM_STATE.plan!=="business";
   /* Forms */
   const cf=root.querySelector("#contactForm");
   if(cf) cf.addEventListener("submit",async e=>{ e.preventDefault(); const L=t(); let ok=true;
-    const showContactSuccess=()=>{ toast(L.sent_ok); cf.reset(); const box=document.getElementById("contactSuccess"); if(box){ box.hidden=false; if(typeof box.scrollIntoView==="function") box.scrollIntoView({block:"nearest"}); } };
+    const showContactSuccess=()=>{ toast(L.sent_ok); cf.reset(); FORM_STATE.name="";FORM_STATE.email="";FORM_STATE.company="";FORM_STATE.plan="";FORM_STATE.services=[];FORM_STATE.message="";FORM_STATE.consent=false; const box=document.getElementById("contactSuccess"); if(box){ box.hidden=false; if(typeof box.scrollIntoView==="function") box.scrollIntoView({block:"nearest"}); } };
     const nm=document.getElementById("cName").value.trim(),
           em=document.getElementById("cEmail").value.trim().toLowerCase(),
           co=document.getElementById("cCompany").value.trim(),
-          svc=document.getElementById("cSvc").value,
+          plan=(document.getElementById("cPlan")||{}).value||"",
+          svcList=[...new Set([document.getElementById("cSvc").value,(document.getElementById("cSvc2")||{}).value||""].filter(Boolean))],
+          svc=svcList.find(x=>x!=="help_choose")||"",
           msg=document.getElementById("cMsg").value.trim(),
           hp=(document.getElementById("cWebsite")||{}).value||"";
     /* Honeypot filled = bot: silent drop, normal success toast, no insert. */
@@ -1514,7 +1557,7 @@ function bind(root){
     if(em.length>254){ setErr("e-cEmail",L.err_too_long); ok=false; } else if(!emailOk(em)){ setErr("e-cEmail",L.err_email); ok=false; } else setErr("e-cEmail","");
     if(co.length>120){ setErr("e-cCompany",L.err_too_long); ok=false; } else setErr("e-cCompany","");
     if(!msg){ setErr("e-cMsg",L.err_req); ok=false; } else if(msg.length>4000){ setErr("e-cMsg",L.err_too_long); ok=false; } else setErr("e-cMsg","");
-    if(!svc){ setErr("e-backend",L.err_req); ok=false; }
+    if(!svcList.length){ setErr("e-backend",L.err_req); ok=false; }
     if(!document.getElementById("cConsent").checked){ setErr("e-cConsent",L.err_req); ok=false; } else setErr("e-cConsent","");
     if(!ok) return;
     /* POST to the server endpoint first (it validates + inserts the lead).
@@ -1525,12 +1568,12 @@ function bind(root){
     let r=null;
     try{
       r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({full_name:nm,email:em,company_name:co,service_interest:svc,message:msg,language:LANG,website:hp})});
+        body:JSON.stringify({full_name:nm,email:em,company_name:co,service_interest:svc,plan:plan||null,services:svcList,message:(plan?"[plan:"+plan+"] ":"")+"[services:"+svcList.join(",")+"] "+msg,language:LANG,website:hp})});
     }catch(err){ showBackendOff(L); return; }
     if(r.ok){ showContactSuccess(); return; }
     if(r.status===404){
       if(!backendAvailable()){ showBackendOff(L); return; }
-      const res=await backendSendContact({name:nm,email:em,company:co,service:svc,msg:msg});
+      const res=await backendSendContact({name:nm,email:em,company:co,service:svc,msg:(plan?"[plan:"+plan+"] ":"")+"[services:"+svcList.join(",")+"] "+msg});
       if(!res.ok){ showBackendOff(L); return; }
       showContactSuccess(); return;
     }
